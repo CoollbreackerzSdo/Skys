@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Forest.Minimal.Account.Models;
 using Forest.Minimal.Account.Services.Bearer.Generator;
 using Forest.Minimal.Account.Services.Bearer.Models;
@@ -14,7 +15,7 @@ public sealed class SignInHandler(IPasswordHasher<UserModel> hasher, ForestConte
         var user = await (
             from x in context.Users
             where x.Security.Email == request.EmailOrUserName || x.UserName == request.EmailOrUserName
-            select new { x.UserName, x.Key, x.Security.Email, x.Security.Password }
+            select new { x.UserName, x.Key, x.Security.Email, x.Security.Password, x.Security.Role }
         ).FirstOrDefaultAsync(token);
 
         if (user is null) return Result.NoContent();
@@ -23,13 +24,14 @@ public sealed class SignInHandler(IPasswordHasher<UserModel> hasher, ForestConte
 
         var bearer = generator.GenerateAsync(new Dictionary<string, object>()
         {
-            { JwtRegisteredClaimNames.Jti , bearerId.ToString() },
-            { JwtRegisteredClaimNames.Sub, user.Key.ToString()! },
-            { JwtRegisteredClaimNames.Email, user.Email},
-            { JwtRegisteredClaimNames.UniqueName, user.UserName }
+            {   JwtRegisteredClaimNames.Jti , bearerId.ToString()   },
+            {   JwtRegisteredClaimNames.Sub, user.Key.ToString()!   },
+            {   JwtRegisteredClaimNames.Email, user.Email   },
+            {   JwtRegisteredClaimNames.UniqueName, user.UserName   },
+            {   ClaimTypes.Role, user.Role  }
         }, new Dictionary<string, object>()
         {
-            { JwtRegisteredClaimNames.Jti, refreshId.ToString() }
+            {   JwtRegisteredClaimNames.Jti, refreshId.ToString()   }
         }, token);
 
         if (hasher.VerifyHashedPassword(default!, user.Password, request.Password) == PasswordVerificationResult.Failed) return Result.Unauthorized();

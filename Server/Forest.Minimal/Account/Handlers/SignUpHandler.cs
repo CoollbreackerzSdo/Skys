@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Forest.Minimal.Account.Mappers;
 using Forest.Minimal.Account.Models;
 using Forest.Minimal.Account.Services.Bearer.Generator;
@@ -23,7 +24,8 @@ public sealed class SignUpHandler(IPasswordHasher<UserModel> hasher, ForestConte
             {JwtRegisteredClaimNames.Jti , bearerId.ToString() },
             {JwtRegisteredClaimNames.Sub, user.Key.ToString()! },
             {JwtRegisteredClaimNames.Email, user.Security.Email},
-            {JwtRegisteredClaimNames.UniqueName, user.UserName}
+            {JwtRegisteredClaimNames.UniqueName, user.UserName},
+            {ClaimTypes.Role, user.Security.Role}
         }, new Dictionary<string, object>()
         {
             {JwtRegisteredClaimNames.Jti, refreshId.ToString()}
