@@ -19,6 +19,7 @@ namespace Forest.Minimal.Migrations
                     user_name = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     email = table.Column<string>(type: "text", nullable: false),
                     password = table.Column<string>(type: "text", nullable: false),
+                    role = table.Column<int>(type: "integer", nullable: false),
                     register = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                     is_enable = table.Column<bool>(type: "boolean", nullable: false)
                 },

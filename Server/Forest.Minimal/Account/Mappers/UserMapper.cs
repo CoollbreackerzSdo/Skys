@@ -1,3 +1,4 @@
+using Forest.Communication.Models.Auth;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Models;
 using Riok.Mapperly.Abstractions;

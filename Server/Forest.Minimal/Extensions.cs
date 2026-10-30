@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Threading.Channels;
 using EntityFramework.Exceptions.PostgreSQL;
 using FluentValidation;
+using Forest.Communication.Models.Auth;
 using Forest.Communication.Models.Storage;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Models;

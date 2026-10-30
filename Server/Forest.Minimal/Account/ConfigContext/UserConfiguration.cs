@@ -10,6 +10,8 @@ public sealed class UserConfiguration : EntityTypeConfiguration<UserModel>
     {
         builder.ToTable("users");
 
+        builder.HasQueryFilter(x => x.IsEnable);
+
         base.Configure(builder);
 
         builder.HasIndex(x => x.UserName)
@@ -55,6 +57,9 @@ public sealed class UserConfiguration : EntityTypeConfiguration<UserModel>
 
             security.Property(value => value.Password)
                 .HasColumnName("password");
+
+            security.Property(x => x.Role)
+                .HasColumnName("role");
         });
 
         builder.HasMany(x => x.Tokens)

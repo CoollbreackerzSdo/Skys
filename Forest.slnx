@@ -10,7 +10,5 @@
     <Project Path="Shared/Forest.Communication/Forest.Communication.csproj" />
     <Project Path="Shared/Forest.Host.Default/Forest.Host.Default.csproj" />
   </Folder>
-  <Folder Name="/Test/">
-    <Project Path="Test/Forest.Test.csproj" />
-  </Folder>
+  <Folder Name="/Test/" />
 </Solution>

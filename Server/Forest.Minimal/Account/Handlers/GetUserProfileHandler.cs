@@ -1,6 +1,5 @@
-using Forest.Minimal.Account.Models;
+using Forest.Communication.Models.Auth;
 using Forest.Minimal.Common.Handlers;
-using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 
 namespace Forest.Minimal.Account.Handlers;
 

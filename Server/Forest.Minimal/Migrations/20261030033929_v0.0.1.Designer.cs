@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Forest.Minimal.Migrations
 {
     [DbContext(typeof(ForestContext))]
-    [Migration("20261015171748_v0.0.1")]
+    [Migration("20261030033929_v0.0.1")]
     partial class v001
     {
         /// <inheritdoc />
@@ -144,6 +144,10 @@ namespace Forest.Minimal.Migrations
                                 .IsRequired()
                                 .HasColumnType("text")
                                 .HasColumnName("password");
+
+                            b1.Property<int>("Role")
+                                .HasColumnType("integer")
+                                .HasColumnName("role");
 
                             b1.HasKey("UserModelKey");
 

@@ -142,6 +142,10 @@ namespace Forest.Minimal.Migrations
                                 .HasColumnType("text")
                                 .HasColumnName("password");
 
+                            b1.Property<int>("Role")
+                                .HasColumnType("integer")
+                                .HasColumnName("role");
+
                             b1.HasKey("UserModelKey");
 
                             b1.HasIndex("Email")

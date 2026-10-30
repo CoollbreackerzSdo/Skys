@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
+using Amazon;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Models;
 using Forest.Minimal.Common.Endpoints.Abstractions;

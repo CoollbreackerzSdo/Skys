@@ -1,6 +1,6 @@
 using System.Threading.Channels;
+using Forest.Communication.Models.Auth;
 using Forest.Minimal.Account.Mappers;
-using Forest.Minimal.Account.Models;
 using Forest.Minimal.Common.Handlers;
 using RustfsClient.Abstractions;
 
