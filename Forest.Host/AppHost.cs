@@ -23,7 +23,7 @@ var rustfs = builder.AddRustfs("forest-s3", accessKey, secretKey, 7003, 7004)
     .WithLifetime(ContainerLifetime.Persistent)
     .WithVolume("forest", "/data");
 
-var api = builder.AddProject<Projects.Forest_Minimal>("forest-server")
+var api = builder.AddDotnetProject("forest-server","../Forest.Minimal/Forest.Minimal.csproj")
     .WithEnvironment("BEARER_KEY", bearerKey)
     .WithEnvironment("RUSTFS_ACCESS_KEY", accessKey)
     .WithEnvironment("RUSTFS_SECRET_KEY", secretKey)
