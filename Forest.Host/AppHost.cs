@@ -7,7 +7,7 @@ var accessKey = builder.AddParameter("AccessKey", true);
 var secretKey = builder.AddParameter("SecretKey", true);
 
 var database = builder.AddPostgres("forest-database")
-    .WithImageTag("18.6-alpine3.24")
+    .WithImageTag("19.0-alpine3.24")
     .WithVolume("forest", "/var/lib/postgres")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithPgAdmin(op => op.WithLifetime(ContainerLifetime.Persistent).WithHttpEndpoint(7001).WithImageTag("9.18"), "forest-pg")
@@ -15,7 +15,7 @@ var database = builder.AddPostgres("forest-database")
 
 var cache = builder.AddRedis("forest-cache")
     .WithVolume("forest", "/data")
-    .WithImageTag("latest")
+    .WithImageTag("8.12.0-alpine")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithEndpoint(7002);
 
