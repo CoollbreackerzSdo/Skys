@@ -1,4 +1,3 @@
-using Forest.Communication.Models.Auth;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Models;
 using Riok.Mapperly.Abstractions;
@@ -28,16 +27,17 @@ public static partial class UserMapper
     [MapperIgnoreSource(nameof(SignUpCommand.UserName))]
     [MapperIgnoreSource(nameof(SignUpCommand.FirstName))]
     [MapperIgnoreSource(nameof(SignUpCommand.LastName))]
+    [MapperIgnoreTarget(nameof(Security.Role))]
     public static partial Security ToSecurity(SignUpCommand command);
     [MapperIgnoreSource(nameof(UserModel.Key))]
     [MapperIgnoreSource(nameof(UserModel.IsEnable))]
     [MapperIgnoreSource(nameof(UserModel.Tokens))]
     [MapperIgnoreSource(nameof(UserModel.Register))]
-    [MapProperty(nameof(UserModel.UserName), nameof(Profile.UserName))]
-    [MapProperty(nameof(UserModel.Details.FirstName), nameof(Profile.FirstName))]
-    [MapProperty(nameof(UserModel.Details.LastName), nameof(Profile.LastName))]
-    [MapProperty(nameof(UserModel.Security.Email), nameof(Profile.Email))]
-    [MapProperty(nameof(UserModel.Details.PhotoId), nameof(Profile.PhotoId))]
-    [MapProperty(nameof(UserModel.Details.BannerId), nameof(Profile.BannerId))]
-    public static partial Profile ToProfile(UserModel model);
+    [MapProperty(nameof(UserModel.UserName), nameof(ProfileResult.UserName))]
+    [MapProperty(nameof(UserModel.Details.FirstName), nameof(ProfileResult.FirstName))]
+    [MapProperty(nameof(UserModel.Details.LastName), nameof(ProfileResult.LastName))]
+    [MapProperty(nameof(UserModel.Security.Email), nameof(ProfileResult.Email))]
+    [MapProperty(nameof(UserModel.Details.PhotoId), nameof(ProfileResult.PhotoId))]
+    [MapProperty(nameof(UserModel.Details.BannerId), nameof(ProfileResult.BannerId))]
+    public static partial ProfileResult ToProfile(UserModel model);
 }

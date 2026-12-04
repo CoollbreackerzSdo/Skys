@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="Forest.Communication/Forest.Communication.csproj" />
   <Project Path="Forest.Host/Forest.Host.csproj" />
   <Project Path="Forest.Minimal/Forest.Minimal.csproj" />
   <Project Path="Forest.ServicesDefault/Forest.ServicesDefault.csproj" />
+  <Project Path="Forest.Shared/Forest.Shared.csproj" />
 </Solution>

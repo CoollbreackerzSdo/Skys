@@ -1,5 +1,4 @@
 using System.Threading.Channels;
-using Forest.Communication.Models.Auth;
 using Forest.Minimal.Account.Mappers;
 using Forest.Minimal.Common.Handlers;
 using RustfsClient.Abstractions;
@@ -9,9 +8,9 @@ namespace Forest.Minimal.Account.Handlers;
 public sealed class UpdateUserHandler(
     ForestContext context,
     IRustfsObjectStorageClient client,
-    [FromKeyedServices(StorageHelper.CleanerChannel)] Channel<string> cleaner) : IHandler<UpdateUserQuery, Profile>
+    [FromKeyedServices(StorageHelper.CleanerChannel)] Channel<string> cleaner) : IHandler<UpdateUserQuery, ProfileResult>
 {
-    public async Task<Result<Profile>> HandlerAsync(UpdateUserQuery request, CancellationToken token)
+    public async Task<Result<ProfileResult>> HandlerAsync(UpdateUserQuery request, CancellationToken token)
     {
         var user = context.Users.Where(x => x.Key == request.UserId).SingleOrDefault();
         if (user is null) return Result.NoContent();

@@ -3,8 +3,6 @@ using System.Text.Json;
 using System.Threading.Channels;
 using EntityFramework.Exceptions.PostgreSQL;
 using FluentValidation;
-using Forest.Communication.Models.Auth;
-using Forest.Communication.Models.Storage;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Models;
 using Forest.Minimal.Account.Services.Bearer;
@@ -145,8 +143,8 @@ public static partial class Extensions
             .AddTransient<IHandler<SignInRequest, BearerTransport>, SignInHandler>()
             .AddTransient<IHandler<ImageQuery, ImageResult>, ImageHandler>()
             .AddTransient<IHandler<UploadImgRequest, string>, UpdateImageHandler>()
-            .AddTransient<IHandler<EntityId, Profile>, GetUserProfileHandler>()
-            .AddTransient<IHandler<UpdateUserQuery, Profile>, UpdateUserHandler>()
+            .AddTransient<IHandler<EntityId, ProfileResult>, GetUserProfileHandler>()
+            .AddTransient<IHandler<UpdateUserQuery, ProfileResult>, UpdateUserHandler>()
             .AddKeyedTransient<IRequestHandler<EntityId>, SignOutHandler>("sign-out");
         public IServiceCollection AddHash() => services
             .AddSingleton<IPasswordHasher<UserModel>, PasswordHasher<UserModel>>();

@@ -27,7 +27,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\tools\RustfsClient\RustfsClient.csproj" />
-    <ProjectReference Include="..\Forest.Communication\Forest.Communication.csproj" />
+    <ProjectReference Include="..\Forest.Shared\Forest.Shared.csproj" />
     <ProjectReference Include="..\Forest.ServicesDefault\Forest.ServicesDefault.csproj" />
   </ItemGroup>
 </Project>
