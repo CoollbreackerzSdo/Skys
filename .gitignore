@@ -16,7 +16,7 @@ actions-runner
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
-
+temp
 # Mono auto generated files
 mono_crash.*
 
