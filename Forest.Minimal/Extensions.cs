@@ -151,8 +151,8 @@ public static partial class Extensions
         public IServiceCollection AddEndpoints()
         {
             services.TryAddEnumerable(typeof(Program).Assembly.DefinedTypes
-            .Where(x => !x.IsAbstract && !x.IsInterface && x.IsAssignableTo(typeof(IEndpoint)))
-            .Select(x => ServiceDescriptor.Transient(typeof(IEndpoint), x)));
+            .Where(static x => !x.IsAbstract && !x.IsInterface && x.IsAssignableTo(typeof(IEndpoint)))
+            .Select(static x => ServiceDescriptor.Transient(typeof(IEndpoint), x)));
             return services;
         }
         public IServiceCollection AddMiddlewares() => services.AddTransient<ErrorMiddleware>();
