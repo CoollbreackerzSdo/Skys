@@ -117,7 +117,7 @@ public static partial class Extensions
         }
         public IHostApplicationBuilder AddContext()
         {
-            builder.AddNpgsqlDbContext<ForestContext>("forest-database", configureDbContextOptions: op => op.UseExceptionProcessor());
+            builder.AddNpgsqlDbContext<ForestContext>("MinusForm", configureDbContextOptions: op => op.UseExceptionProcessor());
             return builder;
         }
         public IHostApplicationBuilder AddObjectStorage()
