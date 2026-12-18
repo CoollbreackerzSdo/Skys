@@ -1,13 +1,12 @@
-using System.Security.Claims;
 using Amazon;
 using Forest.Minimal.Account.Handlers;
+using Forest.Minimal.Account.Services.Session;
 using Forest.Minimal.Common.Endpoints.Abstractions;
 using Forest.Minimal.Common.Endpoints.Filters;
 using Forest.Minimal.Common.Handlers;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace Forest.Minimal.Account.Endpoints;
 
@@ -34,14 +33,15 @@ public sealed class UserEndpoint : IEndpoint
     }
 
     private async Task<Results<Ok<ProfileResult>, Problem>> Get(
-        ClaimsPrincipal claims,
+        ICurrentUser currentUser,
         IHandler<EntityId, ProfileResult> handler,
         IDistributedCache cache,
         CancellationToken token)
     {
-        var key = claims.FindFirstValue(JwtRegisteredClaimNames.Sub);
-        if (!Guid.TryParse(key, out var id))
+        if (currentUser.UserId is not { } id)
             return new Problem(StatusCodes.Status401Unauthorized, "Token inválido", "El token no contiene un identificador de usuario legible.");
+
+        var key = id.Value.ToString();
 
         if (cache.TryGet<ProfileResult>(key, out var value))
             return TypedResults.Ok(value);
@@ -57,14 +57,15 @@ public sealed class UserEndpoint : IEndpoint
 
     private async Task<Results<Ok<ProfileResult>, Problem>> Update(
         [FromForm] UpdateUserRequest request,
-        ClaimsPrincipal claims,
+        ICurrentUser currentUser,
         IDistributedCache cache,
         IHandler<UpdateUserQuery, ProfileResult> handler,
         CancellationToken token)
     {
-        var key = claims.FindFirstValue(JwtRegisteredClaimNames.Sub);
-        if (!Guid.TryParse(key, out var id))
+        if (currentUser.UserId is not { } id)
             return new Problem(StatusCodes.Status401Unauthorized, "Token inválido", "El token no contiene un identificador de usuario legible.");
+
+        var key = id.Value.ToString();
 
         var result = await handler.HandlerAsync(new(id, request), token);
 

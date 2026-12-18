@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Channels;
@@ -10,6 +11,7 @@ using Forest.Minimal.Account.Services.Bearer;
 using Forest.Minimal.Account.Services.Bearer.Events;
 using Forest.Minimal.Account.Services.Bearer.Generator;
 using Forest.Minimal.Account.Services.Bearer.Models;
+using Forest.Minimal.Account.Services.Session;
 using Forest.Minimal.Account.Services.Validator;
 using Forest.Minimal.Common.Endpoints.Abstractions;
 using Forest.Minimal.Common.Handlers;
@@ -71,6 +73,9 @@ public static partial class Extensions
         }
         public IHostApplicationBuilder AddAuth()
         {
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+
             builder.Services.AddAuthentication(op =>
             {
                 op.DefaultScheme = AuthHelper.DefaultScheme;
@@ -97,7 +102,11 @@ public static partial class Extensions
                 };
             });
             builder.Services.AddAuthorizationBuilder()
-                .AddDefaultPolicy(AuthHelper.DefaultPolicy, op => op.AddAuthenticationSchemes(AuthHelper.DefaultScheme).RequireAuthenticatedUser());
+                .AddDefaultPolicy(AuthHelper.DefaultPolicy, op => op.AddAuthenticationSchemes(AuthHelper.DefaultScheme).RequireAuthenticatedUser())
+                .AddPolicy(Polices.Admin, op => op
+                    .AddAuthenticationSchemes(AuthHelper.DefaultScheme)
+                    .RequireAuthenticatedUser()
+                    .RequireAssertion(ctx => Polices.ValidateRole(ctx.User.FindFirstValue(ClaimTypes.Role), Roles.Administrador)));
             return builder;
         }
         public IHostApplicationBuilder AddContext()

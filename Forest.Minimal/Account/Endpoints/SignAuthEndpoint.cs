@@ -1,12 +1,11 @@
-using System.Security.Claims;
 using Forest.Minimal.Account.Handlers;
 using Forest.Minimal.Account.Services.Bearer.Models;
+using Forest.Minimal.Account.Services.Session;
 using Forest.Minimal.Common.Endpoints.Abstractions;
 using Forest.Minimal.Common.Endpoints.Filters;
 using Forest.Minimal.Common.Handlers;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace Forest.Minimal.Account.Endpoints;
 
@@ -30,6 +29,17 @@ public sealed class SignAuthEndpoint : IEndpoint
             .Produces<Problem>(StatusCodes.Status400BadRequest, Problem.ContentType)
             .Produces<Problem>(StatusCodes.Status404NotFound, Problem.ContentType);
 
+        endp.MapGet("sign-out", SignOut)
+            .RequireAuthorization(AuthHelper.DefaultPolicy)
+            .Produces(StatusCodes.Status200OK);
+
+        endp.MapPost("sign-in-web", SignInWeb)
+            .Accepts<SignInRequest>("application/json")
+            .AddEndpointFilter<ValidationFilter<SignInRequest>>()
+            .Produces<BearerTransport>()
+            .Produces<Problem>(StatusCodes.Status400BadRequest, Problem.ContentType)
+            .Produces<Problem>(StatusCodes.Status404NotFound, Problem.ContentType);
+
         endp.MapPost("sign-up-web", SignUpWeb)
             .Accepts<SignUpCommand>("multipart/form-data")
             .AddEndpointFilter<ValidationFilter<SignUpCommand>>()
@@ -41,21 +51,37 @@ public sealed class SignAuthEndpoint : IEndpoint
             .RequireAuthorization(AuthHelper.DefaultPolicy)
             .Produces(StatusCodes.Status200OK);
 
-        endp.MapGet("sign-out", SignOut)
-            .RequireAuthorization(AuthHelper.DefaultPolicy)
-            .Produces(StatusCodes.Status200OK);
-
         return endp;
     }
 
-    private async Task<Ok> SignOut(ClaimsPrincipal claims, [FromKeyedServices("sign-out")] IRequestHandler<EntityId> handler, CancellationToken token)
+    private async Task<Results<Ok, Problem>> SignInWeb(SignInRequest request, HttpContext context, IHandler<SignInRequest, BearerTransport> handler, CancellationToken token)
     {
-        await handler.HandlerAsync(Guid.Parse(claims.FindFirstValue(JwtRegisteredClaimNames.Jti)!), token);
+        var result = await handler.HandlerAsync(request, token);
+        if (!result.IsSuccess) return new Problem(StatusCodes.Status400BadRequest, "Credenciales inválidas", "El correo o la contraseña no son correctos.");
+
+        context.Response.Cookies.Append(
+            AuthHelper.TokenCookieParameter,
+            result.Value.Token,
+            new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Lax,
+                Expires = result.Value.Exp,
+                Path = "/"
+            });
+        return TypedResults.Ok();
+    }
+
+    private async Task<Ok> SignOut(ICurrentUser currentUser, [FromKeyedServices("sign-out")] IRequestHandler<EntityId> handler, CancellationToken token)
+    {
+        if (currentUser.TokenId is not { } tokenId) return TypedResults.Ok();
+        await handler.HandlerAsync(tokenId, token);
         return TypedResults.Ok();
     }
 
 
-    private async Task<Ok> SignOutWeb(HttpContext context, ClaimsPrincipal claims, [FromKeyedServices("sign-out")] IRequestHandler<EntityId> handler, CancellationToken token)
+    private async Task<Ok> SignOutWeb(HttpContext context, ICurrentUser currentUser, [FromKeyedServices("sign-out")] IRequestHandler<EntityId> handler, CancellationToken token)
     {
         context.Response.Cookies.Delete(AuthHelper.TokenCookieParameter, new CookieOptions()
         {
@@ -64,7 +90,8 @@ public sealed class SignAuthEndpoint : IEndpoint
             SameSite = SameSiteMode.Lax,
         });
 
-        await handler.HandlerAsync(Guid.Parse(claims.FindFirstValue(JwtRegisteredClaimNames.Jti)!), token);
+        if (currentUser.TokenId is { } tokenId)
+            await handler.HandlerAsync(tokenId, token);
 
         return TypedResults.Ok();
     }
