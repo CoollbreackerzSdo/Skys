@@ -10,61 +10,71 @@ public sealed class UserConfiguration : EntityTypeConfiguration<UserModel>
     {
         builder.ToTable("users");
 
-        builder.HasQueryFilter(x => x.IsEnable);
+        builder.HasQueryFilter(static x => x.IsEnable);
 
         base.Configure(builder);
 
-        builder.HasIndex(x => x.UserName)
+        builder.HasIndex(static x => x.UserName)
             .IsUnique();
 
-        builder.Property(user => user.UserName)
+        builder.Property(static user => user.UserName)
             .HasColumnName("user_name")
             .HasMaxLength(50)
             .IsRequired();
 
-        builder.HasIndex(x => x.Register);
+        builder.HasIndex(static x => x.Register);
 
-        builder.Property(user => user.Register)
+        builder.Property(static user => user.Register)
             .HasColumnName("register");
 
-        builder.Property(user => user.IsEnable)
+        builder.Property(static user => user.IsEnable)
             .HasColumnName("is_enable");
 
-        builder.OwnsOne(user => user.Details, details =>
+        builder.OwnsOne(static user => user.Details, static details =>
         {
             details.ToTable("user_details");
 
-            details.Property(x => x.BannerId)
+            details.Property(static x => x.BannerId)
                 .HasColumnName("banner_id");
 
-            details.Property(x => x.PhotoId)
+            details.Property(static x => x.PhotoId)
             .HasColumnName("photo_id");
 
-            details.Property(x => x.FirstName)
+            details.Property(static x => x.FirstName)
             .HasColumnName("first_name");
 
-            details.Property(x => x.LastName)
+            details.Property(static x => x.LastName)
             .HasColumnName("last_name");
         });
 
-        builder.OwnsOne(user => user.Security, security =>
+        builder.OwnsOne(static user => user.Security, static security =>
         {
-            security.HasIndex(x => x.Email)
+            security.HasIndex(static x => x.Email)
                 .IsUnique();
 
-            security.Property(value => value.Email)
+            security.Property(static value => value.Email)
                 .HasColumnName("email");
 
-            security.Property(value => value.Password)
+            security.Property(static value => value.Password)
                 .HasColumnName("password");
 
-            security.Property(x => x.Role)
+            security.Property(static x => x.Role)
                 .HasColumnName("role");
         });
 
-        builder.HasMany(x => x.Tokens)
+        builder.HasMany(static x => x.Tokens)
             .WithOne()
-            .HasForeignKey(x => x.UserId)
+            .HasForeignKey(static x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(static x => x.Purchases)
+            .WithOne()
+            .HasForeignKey(static x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(static x => x.Payments)
+            .WithOne()
+            .HasForeignKey(static x => x.UserId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

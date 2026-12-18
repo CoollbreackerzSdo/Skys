@@ -14,6 +14,8 @@ builder.AddLogs()
     .AddAuth()
     .AddRedisDistributedCache("forest-cache");
 
+builder.AddPayments();
+
 builder.Services.AddMiddlewares()
     .AddEndpoints()
     .AddChannels()

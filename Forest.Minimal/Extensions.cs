@@ -19,6 +19,12 @@ using Forest.Minimal.Common.Services.Validation;
 using Forest.Minimal.Movies.Handlers;
 using Forest.Minimal.Movies.Models;
 using Forest.Minimal.Movies.Services.Validator;
+using Forest.Minimal.Payment.Handlers;
+using Forest.Minimal.Payment.Models;
+using Forest.Minimal.Payment.Services;
+using Forest.Minimal.Payment.Services.Provider;
+using Forest.Minimal.Payment.Services.Stripe;
+using Forest.Minimal.Payment.Services.Validator;
 using Forest.Minimal.Storage.Handlers;
 using Forest.Minimal.Storage.Services;
 using Forest.Minimal.Storage.Services.Validation;
@@ -136,6 +142,32 @@ public static partial class Extensions
             builder.Services.AddHostedService<ImageCleanerService>();
             return builder;
         }
+        public IHostApplicationBuilder AddPayments()
+        {
+            var secretKey = Environment.GetEnvironmentVariable("STRIPE_SECRET_KEY")
+                ?? builder.Configuration["Parameters:StripeS"]
+                ?? string.Empty;
+
+            var webhookSecret = Environment.GetEnvironmentVariable("STRIPE_WEBHOOK_SECRET")
+                ?? builder.Configuration["Parameters:StripeWebhookSecret"]
+                ?? string.Empty;
+
+            builder.Services.AddSingleton(new StripeOptions
+            {
+                SecretKey = secretKey,
+                WebhookSecret = webhookSecret
+            });
+
+            builder.Services.AddSingleton(new PaymentOptions
+            {
+                SuccessUrl = builder.Configuration["Payment:SuccessUrl"] ?? "http://localhost:3000/payments/success?session_id={CHECKOUT_SESSION_ID}",
+                CancelUrl = builder.Configuration["Payment:CancelUrl"] ?? "http://localhost:3000/payments/cancel",
+                Currency = builder.Configuration["Payment:Currency"] ?? "usd"
+            });
+
+            builder.Services.AddSingleton<IProvider, StripeProvider>();
+            return builder;
+        }
     }
     extension(IServiceCollection services)
     {
@@ -152,7 +184,9 @@ public static partial class Extensions
             .AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>()
             .AddSingleton<IValidator<UploadImgRequest>, UpdateImgRequestValidation>()
             .AddSingleton<IValidator<CreateMovieRequest>, CreateMovieRequestValidator>()
-            .AddSingleton<IValidator<UpdateMovieRequest>, UpdateMovieRequestValidator>();
+            .AddSingleton<IValidator<UpdateMovieRequest>, UpdateMovieRequestValidator>()
+            .AddSingleton<IValidator<CreateProductRequest>, CreateProductRequestValidator>()
+            .AddSingleton<IValidator<CreateCheckoutRequest>, CreateCheckoutRequestValidator>();
         public IServiceCollection AddHandlers() => services
             .AddTransient<IHandler<SignUpCommand, BearerTransport>, SignUpHandler>()
             .AddTransient<IHandler<SignInRequest, BearerTransport>, SignInHandler>()
@@ -165,6 +199,11 @@ public static partial class Extensions
             .AddTransient<IHandler<CreateMovieRequest, MovieResult>, CreateMovieHandler>()
             .AddTransient<IHandler<UpdateMovieQuery, MovieResult>, UpdateMovieHandler>()
             .AddTransient<IRequestHandler<EntityId>, DeleteMovieHandler>()
+            .AddTransient<IHandler<CreateProductRequest, ProductResult>, CreateProductHandler>()
+            .AddTransient<IHandler<QueryFilterRequest, ImmutableArray<ProductResult>>, GetProductsHandler>()
+            .AddTransient<IHandler<CreateCheckoutRequest, CheckoutResult>, CreateCheckoutHandler>()
+            .AddTransient<IHandler<PaymentWebhookRequest, bool>, PaymentWebhookHandler>()
+            .AddTransient<IHandler<EntityId, ImmutableArray<PurchaseResult>>, GetPurchasesHandler>()
             .AddKeyedTransient<IRequestHandler<EntityId>, SignOutHandler>("sign-out");
         public IServiceCollection AddHash() => services
             .AddSingleton<IPasswordHasher<UserModel>, PasswordHasher<UserModel>>();
