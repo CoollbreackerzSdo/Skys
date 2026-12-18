@@ -2,7 +2,6 @@ using System.Security.Claims;
 using Forest.Minimal.Account.Models;
 using Forest.Minimal.Account.Services.Bearer.Generator;
 using Forest.Minimal.Account.Services.Bearer.Models;
-using Forest.Minimal.Common.Handlers;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.JsonWebTokens;
 
@@ -28,7 +27,7 @@ public sealed class SignInHandler(IPasswordHasher<UserModel> hasher, ForestConte
             {   JwtRegisteredClaimNames.Sub, user.Key.ToString()!   },
             {   JwtRegisteredClaimNames.Email, user.Email   },
             {   JwtRegisteredClaimNames.UniqueName, user.UserName   },
-            {   ClaimTypes.Role, user.Role  }
+            {   ClaimTypes.Role, user.Role.ToString()  }
         }, new Dictionary<string, object>()
         {
             {   JwtRegisteredClaimNames.Jti, refreshId.ToString()   }

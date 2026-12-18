@@ -25,7 +25,7 @@ public sealed class SignUpHandler(IPasswordHasher<UserModel> hasher, ForestConte
             {JwtRegisteredClaimNames.Sub, user.Key.ToString()! },
             {JwtRegisteredClaimNames.Email, user.Security.Email},
             {JwtRegisteredClaimNames.UniqueName, user.UserName},
-            {ClaimTypes.Role, user.Security.Role}
+            {ClaimTypes.Role, user.Security.Role.ToString() }
         }, new Dictionary<string, object>()
         {
             {JwtRegisteredClaimNames.Jti, refreshId.ToString()}
