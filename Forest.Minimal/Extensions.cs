@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Channels;
@@ -13,6 +14,9 @@ using Forest.Minimal.Account.Services.Validator;
 using Forest.Minimal.Common.Endpoints.Abstractions;
 using Forest.Minimal.Common.Handlers;
 using Forest.Minimal.Common.Services.Validation;
+using Forest.Minimal.Movies.Handlers;
+using Forest.Minimal.Movies.Models;
+using Forest.Minimal.Movies.Services.Validator;
 using Forest.Minimal.Storage.Handlers;
 using Forest.Minimal.Storage.Services;
 using Forest.Minimal.Storage.Services.Validation;
@@ -137,7 +141,9 @@ public static partial class Extensions
             .AddSingleton<IValidator<SignUpCommand>, SignUpValidator>()
             .AddSingleton<IValidator<SignInRequest>, SignInValidator>()
             .AddSingleton<IValidator<UpdateUserRequest>, UpdateUserValidator>()
-            .AddSingleton<IValidator<UploadImgRequest>, UpdateImgRequestValidation>();
+            .AddSingleton<IValidator<UploadImgRequest>, UpdateImgRequestValidation>()
+            .AddSingleton<IValidator<CreateMovieRequest>, CreateMovieRequestValidator>()
+            .AddSingleton<IValidator<UpdateMovieRequest>, UpdateMovieRequestValidator>();
         public IServiceCollection AddHandlers() => services
             .AddTransient<IHandler<SignUpCommand, BearerTransport>, SignUpHandler>()
             .AddTransient<IHandler<SignInRequest, BearerTransport>, SignInHandler>()
@@ -145,6 +151,11 @@ public static partial class Extensions
             .AddTransient<IHandler<UploadImgRequest, string>, UpdateImageHandler>()
             .AddTransient<IHandler<EntityId, ProfileResult>, GetUserProfileHandler>()
             .AddTransient<IHandler<UpdateUserQuery, ProfileResult>, UpdateUserHandler>()
+            .AddTransient<IHandler<QueryFilterRequest, ImmutableArray<MovieResult>>, GetMoviesHandler>()
+            .AddTransient<IHandler<EntityId, MovieResult>, GetMovieHandler>()
+            .AddTransient<IHandler<CreateMovieRequest, MovieResult>, CreateMovieHandler>()
+            .AddTransient<IHandler<UpdateMovieQuery, MovieResult>, UpdateMovieHandler>()
+            .AddTransient<IRequestHandler<EntityId>, DeleteMovieHandler>()
             .AddKeyedTransient<IRequestHandler<EntityId>, SignOutHandler>("sign-out");
         public IServiceCollection AddHash() => services
             .AddSingleton<IPasswordHasher<UserModel>, PasswordHasher<UserModel>>();
