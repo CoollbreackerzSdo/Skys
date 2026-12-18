@@ -1,3 +1,3 @@
 namespace Forest.Minimal.Account.Models;
 
-public sealed record Security(string Email, string Password, Roles Role = Roles.Students);
+public sealed record Security(string Email, string Password, Roles Role = Roles.User);

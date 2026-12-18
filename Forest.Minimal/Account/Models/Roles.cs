@@ -2,7 +2,7 @@ namespace Forest.Minimal.Account.Models;
 
 public enum Roles
 {
-    Students,
-    Teacher,
+    User,
+    Manager,
     Administrador
 }
