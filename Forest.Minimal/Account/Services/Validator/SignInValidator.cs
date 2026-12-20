@@ -8,8 +8,7 @@ public sealed class SignInValidator : AbstractValidator<SignInRequest>
     public SignInValidator()
     {
         RuleFor(x => x.EmailOrUserName)
-            .NotEmpty()
-            .EmailAddress();
+            .NotEmpty();
 
         RuleFor(x => x.Password)
             .NotEmpty();
