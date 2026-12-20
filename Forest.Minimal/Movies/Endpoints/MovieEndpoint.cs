@@ -14,7 +14,7 @@ public sealed class MovieEndpoint : IEndpoint
     {
         var endp = builder.MapGroup("movies").WithTags("Movies");
 
-        endp.MapPost("", List)
+        endp.MapPost("search", List)
             .Accepts<QueryFilterRequest>("application/json")
             .Produces<ImmutableArray<MovieResult>>(StatusCodes.Status200OK);
 
