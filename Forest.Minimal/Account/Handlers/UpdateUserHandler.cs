@@ -40,7 +40,14 @@ public sealed class UpdateUserHandler(
         _ = Queue(photoId);
         _ = Queue(bannerId);
 
-        return Result.Success(UserMapper.ToProfile(user));
+        return Result.Success(new ProfileResult(
+            user.Security.Email,
+            user.UserName,
+            user.Details?.FirstName,
+            user.Details?.LastName,
+            user.Details?.PhotoId,
+            user.Details?.BannerId,
+            user.Security.Role.ToString()));
     }
 
     private Task Queue(string? key)

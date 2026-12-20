@@ -9,7 +9,7 @@ public sealed class GetUserProfileHandler(ForestContext context) : IHandler<Enti
         var user = await (
             from x in context.Users
             where x.Key == request
-            select new ProfileResult(x.Security.Email, x.UserName, x.Details!.FirstName, x.Details!.LastName, x.Details!.PhotoId, x.Details!.BannerId)
+            select new ProfileResult(x.Security.Email, x.UserName, x.Details!.FirstName, x.Details!.LastName, x.Details!.PhotoId, x.Details!.BannerId, x.Security.Role.ToString())
             ).FirstOrDefaultAsync(token);
 
         return user is null ? Result.NotFound() : Result.Success(user);
