@@ -7,18 +7,18 @@ namespace Forest.Minimal.Payment.Services.Stripe;
 
 public sealed class StripeProvider : IProvider
 {
-    private readonly StripeOptions options;
-    private readonly Lazy<StripeClient> client;
+    private readonly StripeOptions _options;
+    private readonly Lazy<StripeClient> _client;
 
     public StripeProvider(StripeOptions options)
     {
-        this.options = options;
-        client = new(() => new StripeClient(apiKey: options.SecretKey));
+        _options = options;
+        _client = new(() => new StripeClient(apiKey: options.SecretKey));
     }
 
     public string Name => "stripe";
 
-    private StripeClient Client => client.Value;
+    private StripeClient Client => _client.Value;
 
     public async Task<ProviderProduct> CreateProductAsync(ProviderProductRequest request, CancellationToken token)
     {
@@ -94,7 +94,7 @@ public sealed class StripeProvider : IProvider
             var stripeEvent = EventUtility.ConstructEvent(
                 payload,
                 signature,
-                options.WebhookSecret,
+                _options.WebhookSecret,
                 throwOnApiVersionMismatch: false);
 
             return stripeEvent.Data.Object switch
