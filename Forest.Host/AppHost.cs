@@ -46,4 +46,11 @@ var api = builder.AddDotnetProject("forest-server", "../Forest.Minimal/Forest.Mi
     .WithHttpEndpoint(7010)
     .WithHttpsEndpoint(7011);
 
+builder.AddViteApp("skys", "../Skys", "dev")
+    .WithBun()
+    .WithReference(api)
+    .WaitFor(api)
+    .WithEnvironment("SKYS_API_TARGET", api.GetEndpoint("https"))
+    .WithEndpoint("http", endpoint => endpoint.Port = 4321);
+
 builder.Build().Run();
