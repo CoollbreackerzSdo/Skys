@@ -1,0 +1,490 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Mi cuenta — Skys"
+  description="Administra tu perfil y revisa el historial de tus compras en Skys."
+  wide
+>
+  <div data-account-page class="pb-12">
+    <div data-account-loading data-auth-only class="container-page space-y-6 pt-20 sm:pt-24">
+      <div class="glass overflow-hidden rounded-xl">
+        <div class="skeleton h-36 rounded-none! sm:h-48"></div>
+        <div class="flex items-end gap-4 p-5 sm:p-6">
+          <div class="skeleton -mt-16 h-20 w-20 rounded-lg! sm:-mt-24 sm:h-28 sm:w-28"></div>
+          <div class="space-y-2">
+            <div class="skeleton h-5 w-40"></div>
+            <div class="skeleton h-3 w-28"></div>
+          </div>
+        </div>
+      </div>
+      <div class="skeleton h-48 w-full"></div>
+    </div>
+
+    <section data-account-guest data-guest-only class="container-page pt-20 sm:pt-24">
+      <div class="mx-auto max-w-lg rounded-xl border border-white/[0.08] bg-panel px-6 py-14 text-center">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+        </div>
+        <h1 class="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-white">Inicia sesión para ver tu cuenta</h1>
+        <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
+          Desde tu cuenta puedes administrar tu lista de películas y revisar el estado de tus compras.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="/login?returnTo=%2Faccount" class="btn-primary">Iniciar sesión</a>
+          <a href="/login?returnTo=%2Faccount#signup" data-show-signup class="btn-ghost">Crear cuenta</a>
+        </div>
+      </div>
+    </section>
+
+    <div data-account-content data-auth-only class="hidden space-y-6">
+      <section class="relative overflow-visible">
+        <div data-profile-banner class="relative h-56 overflow-visible bg-gradient-to-r from-brand/25 via-panel-soft to-accent/20 bg-cover bg-center sm:h-64 lg:h-72">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+          <div class="absolute right-4 top-4 inline-flex items-center gap-2 rounded-md border border-white/10 bg-ink/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+            Cuenta Skys
+          </div>
+          <div class="absolute inset-x-0 bottom-0 z-10">
+            <div class="mx-auto flex max-w-[1480px] flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-5 lg:px-10">
+          <div class="flex min-w-0 items-end gap-4">
+            <div data-profile-avatar class="relative -mb-10 grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-xl border-4 border-ink bg-brand text-3xl font-extrabold text-ink shadow-xl sm:-mb-14 sm:h-32 sm:w-32">
+              S
+              </div>
+            <div class="pb-1">
+              <h1 data-profile-name class="truncate text-2xl font-extrabold tracking-[-0.03em] text-white sm:text-3xl">Mi cuenta</h1>
+              <p data-profile-username class="mt-1 text-sm text-brand"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 sm:pb-1">
+            <a href="/list" class="btn-ghost py-2.5! text-xs">Ver mi lista</a>
+            <div data-profile-editor class="relative">
+              <button type="button" data-profile-editor-toggle aria-expanded="false" aria-controls="profile-editor-popover" class="btn-ghost py-2.5! text-xs">
+                Editar perfil
+              </button>
+              <div id="profile-editor-popover" data-profile-editor-panel class="absolute right-0 top-full z-40 mt-3 hidden max-h-[80vh] w-[min(92vw,32rem)] overflow-y-auto rounded-xl border border-white/10 bg-panel p-5 shadow-2xl shadow-black/50 animate-[fade-up_180ms_ease-out_both]">
+                <form data-profile-editor-form class="space-y-4" enctype="multipart/form-data">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand">Configuración de cuenta</p>
+                    <h2 class="mt-1 text-lg font-bold text-white">Editar perfil</h2>
+                  </div>
+
+                  <div data-profile-editor-error role="alert" class="hidden rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200"></div>
+
+                  <div>
+                    <label class="label" for="edit-user">Usuario</label>
+                    <input id="edit-user" name="userName" type="text" autocomplete="username" required maxlength="50" class="field" />
+                  </div>
+
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label class="label" for="edit-first">Nombre</label>
+                      <input id="edit-first" name="firstName" type="text" autocomplete="given-name" maxlength="100" class="field" />
+                    </div>
+                    <div>
+                      <label class="label" for="edit-last">Apellido</label>
+                      <input id="edit-last" name="lastName" type="text" autocomplete="family-name" maxlength="100" class="field" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="label" for="edit-email">Correo electrónico</label>
+                    <input id="edit-email" type="email" readonly class="field cursor-not-allowed opacity-60" />
+                    <p class="mt-2 text-xs text-muted">El correo no se puede cambiar desde aquí.</p>
+                  </div>
+
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <input id="edit-photo" name="photo" type="file" accept="image/*" class="peer sr-only" data-profile-file />
+                      <label for="edit-photo" class="block cursor-pointer rounded-lg peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand/60">
+                        <span class="label !mb-2 normal-case tracking-normal">Foto de perfil <span class="font-normal text-muted/70">(opcional)</span></span>
+                        <span class="flex min-h-[68px] items-center gap-3 rounded-lg border border-line bg-ink-soft px-3 py-2.5 transition hover:border-brand/50 hover:bg-white/[0.03]">
+                          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/[0.08] bg-panel text-brand">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4" /><path d="M20 16.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-3" /></svg>
+                          </span>
+                          <span class="min-w-0 flex-1">
+                            <span data-profile-file-name="photo" class="block truncate text-xs font-semibold text-cream">Elegir nueva imagen</span>
+                            <span class="mt-1 block text-[10px] text-muted">Vacío para conservar la actual</span>
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                    <div>
+                      <input id="edit-banner" name="banner" type="file" accept="image/*" class="peer sr-only" data-profile-file />
+                      <label for="edit-banner" class="block cursor-pointer rounded-lg peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand/60">
+                        <span class="label !mb-2 normal-case tracking-normal">Banner <span class="font-normal text-muted/70">(opcional)</span></span>
+                        <span class="flex min-h-[68px] items-center gap-3 rounded-lg border border-line bg-ink-soft px-3 py-2.5 transition hover:border-brand/50 hover:bg-white/[0.03]">
+                          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/[0.08] bg-panel text-brand">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4" /><path d="M20 16.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-3" /></svg>
+                          </span>
+                          <span class="min-w-0 flex-1">
+                            <span data-profile-file-name="banner" class="block truncate text-xs font-semibold text-cream">Elegir nueva imagen</span>
+                            <span class="mt-1 block text-[10px] text-muted">Vacío para conservar el actual</span>
+                          </span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" data-profile-editor-cancel class="btn-ghost px-3 py-2 text-xs">Cancelar</button>
+                    <button type="submit" data-profile-editor-save class="btn-primary px-3 py-2 text-xs">Guardar cambios</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+        </div>
+        <div class="relative z-0 bg-panel">
+          <div class="mx-auto max-w-[1480px] px-4 pb-5 pt-4 sm:px-6 sm:pb-6 lg:px-10">
+          <dl class="flex flex-wrap gap-x-10 gap-y-3 border-t border-white/[0.08] pt-4 sm:pl-40">
+            <div>
+              <dt class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Películas en Mi lista</dt>
+              <dd data-profile-list-count class="mt-1 text-lg font-bold text-white">—</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">Compras</dt>
+              <dd data-profile-purchase-count class="mt-1 text-lg font-bold text-white">—</dd>
+            </div>
+          </dl>
+          </div>
+        </div>
+      </section>
+
+      <div class="container-page grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <section id="account-purchases" class="glass min-w-0 overflow-hidden rounded-xl">
+          <nav aria-label="Secciones de la cuenta" class="flex border-b border-white/[0.08] px-5 sm:px-6">
+            <a href="#account-purchases" aria-current="page" class="border-b-2 border-brand px-1 py-4 text-xs font-bold text-white">Mis compras</a>
+            <a href="/list" class="border-b-2 border-transparent px-4 py-4 text-xs font-semibold text-muted transition hover:text-white">Mi lista</a>
+          </nav>
+          <div class="p-5 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Historial</p>
+            <h2 class="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">Mis compras</h2>
+          </div>
+          <button type="button" data-purchases-refresh class="btn-ghost py-2! text-xs">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>
+            Actualizar
+          </button>
+        </div>
+
+        <div data-purchases-loading class="space-y-3">
+          <div class="skeleton h-24 w-full"></div>
+          <div class="skeleton h-24 w-full"></div>
+        </div>
+        <div data-purchases-error class="hidden rounded-xl border border-rose-400/30 bg-rose-400/10 p-5 text-sm text-rose-200"></div>
+        <div data-purchases-empty class="hidden rounded-xl border border-dashed border-white/15 bg-panel px-6 py-12 text-center">
+          <h3 class="text-base font-bold text-white">Todavía no tienes compras</h3>
+          <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">Cuando compres una película en la tienda, tu pedido aparecerá aquí con su estado de pago.</p>
+          <a href="/store" class="btn-primary mt-5">Ir a la tienda</a>
+        </div>
+        <div data-purchases-list class="space-y-3"></div>
+          </div>
+        </section>
+
+        <aside class="space-y-5">
+          <section class="glass rounded-xl p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Tu perfil</p>
+            <h2 class="mt-1 text-lg font-bold text-white">Datos de cuenta</h2>
+            <div class="mt-4 border-t border-white/[0.08] pt-4">
+              <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">Correo electrónico</p>
+              <p data-profile-email class="mt-1 break-all text-sm text-cream"></p>
+            </div>
+          </section>
+
+          <section class="glass rounded-xl p-5">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-brand">Explora</p>
+            <h2 class="mt-1 text-lg font-bold text-white">Accesos rápidos</h2>
+            <div class="mt-4 grid gap-2">
+              <a href="/list" class="flex items-center justify-between rounded-lg border border-white/[0.07] bg-ink-soft px-3 py-3 text-sm font-semibold text-cream transition hover:border-brand/40 hover:text-brand">
+                Mi lista <span aria-hidden="true">→</span>
+              </a>
+              <a href="/search" class="flex items-center justify-between rounded-lg border border-white/[0.07] bg-ink-soft px-3 py-3 text-sm font-semibold text-cream transition hover:border-brand/40 hover:text-brand">
+                Explorar películas <span aria-hidden="true">→</span>
+              </a>
+              <a href="/store" class="flex items-center justify-between rounded-lg border border-white/[0.07] bg-ink-soft px-3 py-3 text-sm font-semibold text-cream transition hover:border-brand/40 hover:text-brand">
+                Ir a la tienda <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { assetUrl } from '../shared/lib/api';
+  import { clearSession, readList, readSession } from '../shared/lib/session';
+  import { onPageLoad } from '../shared/lib/dom';
+  import { formatDate, formatPrice } from '../shared/lib/format';
+  import { getProfile, updateProfile, type Profile } from '../slices/auth/api';
+  import { listProducts, listPurchases, type Product, type Purchase } from '../slices/payments/api';
+  import { statusFor } from '../slices/payments/lib/status';
+
+  function initAccountPage() {
+    const root = document.querySelector<HTMLElement>('[data-account-page]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const loading = root.querySelector<HTMLElement>('[data-account-loading]');
+    const guest = root.querySelector<HTMLElement>('[data-account-guest]');
+    const content = root.querySelector<HTMLElement>('[data-account-content]');
+    const avatar = root.querySelector<HTMLElement>('[data-profile-avatar]');
+    const banner = root.querySelector<HTMLElement>('[data-profile-banner]');
+    const name = root.querySelector<HTMLElement>('[data-profile-name]');
+    const username = root.querySelector<HTMLElement>('[data-profile-username]');
+    const email = root.querySelector<HTMLElement>('[data-profile-email]');
+    const profileListCount = root.querySelector<HTMLElement>('[data-profile-list-count]');
+    const profilePurchaseCount = root.querySelector<HTMLElement>('[data-profile-purchase-count]');
+    const profileEditor = root.querySelector<HTMLElement>('[data-profile-editor]');
+    const profileEditorToggle = root.querySelector<HTMLButtonElement>('[data-profile-editor-toggle]');
+    const profileEditorPanel = root.querySelector<HTMLElement>('[data-profile-editor-panel]');
+    const profileEditorForm = root.querySelector<HTMLFormElement>('[data-profile-editor-form]');
+    const profileEditorError = root.querySelector<HTMLElement>('[data-profile-editor-error]');
+    const profileEditorCancel = root.querySelector<HTMLButtonElement>('[data-profile-editor-cancel]');
+    const profileEditorSave = root.querySelector<HTMLButtonElement>('[data-profile-editor-save]');
+    const editUserName = root.querySelector<HTMLInputElement>('[name="userName"]');
+    const editFirstName = root.querySelector<HTMLInputElement>('[name="firstName"]');
+    const editLastName = root.querySelector<HTMLInputElement>('[name="lastName"]');
+    const editEmail = root.querySelector<HTMLInputElement>('#edit-email');
+    const profileFiles = root.querySelectorAll<HTMLInputElement>('[data-profile-file]');
+
+    const purchasesLoading = root.querySelector<HTMLElement>('[data-purchases-loading]');
+    const purchasesError = root.querySelector<HTMLElement>('[data-purchases-error]');
+    const purchasesEmpty = root.querySelector<HTMLElement>('[data-purchases-empty]');
+    const purchasesList = root.querySelector<HTMLElement>('[data-purchases-list]');
+    const refreshButton = root.querySelector<HTMLButtonElement>('[data-purchases-refresh]');
+
+    const showGuest = () => {
+      loading?.classList.add('hidden');
+      content?.classList.add('hidden');
+      guest?.classList.remove('hidden');
+    };
+
+    if (!readSession()) {
+      showGuest();
+      return;
+    }
+
+    function renderProfile(profile: Profile) {
+      const displayName = [profile.firstName, profile.lastName].filter(Boolean).join(' ').trim() || profile.userName || profile.email;
+      if (name) name.textContent = displayName;
+      if (username) username.textContent = `@${profile.userName}`;
+      if (email) email.textContent = profile.email;
+      if (editUserName) editUserName.value = profile.userName;
+      if (editFirstName) editFirstName.value = profile.firstName ?? '';
+      if (editLastName) editLastName.value = profile.lastName ?? '';
+      if (editEmail) editEmail.value = profile.email;
+
+      const updateAvatar = (element: HTMLElement | null, photo: string | null) => {
+        if (!element) return;
+        element.textContent = displayName.slice(0, 1).toUpperCase();
+        element.style.backgroundImage = photo ? `url(${photo})` : '';
+        if (photo) {
+          element.style.backgroundSize = 'cover';
+          element.style.backgroundPosition = 'center';
+          element.textContent = '';
+        }
+      };
+
+      const photoUrl = assetUrl(profile.photoId);
+      updateAvatar(avatar, photoUrl);
+      updateAvatar(document.querySelector<HTMLElement>('[data-auth-avatar]'), photoUrl);
+
+      const bannerUrl = assetUrl(profile.bannerId);
+      if (banner) {
+        banner.style.backgroundImage = bannerUrl
+          ? `linear-gradient(to top, rgba(16,17,24,0.65), transparent), url(${bannerUrl})`
+          : '';
+      }
+
+      const menuName = document.querySelector<HTMLElement>('[data-auth-name]');
+      if (menuName) menuName.textContent = profile.userName || profile.email;
+    }
+
+    const closeProfileEditor = () => {
+      profileEditorPanel?.classList.add('hidden');
+      profileEditorToggle?.setAttribute('aria-expanded', 'false');
+    };
+
+    profileEditorToggle?.addEventListener('click', () => {
+      const isOpen = !profileEditorPanel?.classList.contains('hidden');
+      if (isOpen) {
+        closeProfileEditor();
+        return;
+      }
+      profileEditorPanel?.classList.remove('hidden');
+      profileEditorToggle.setAttribute('aria-expanded', 'true');
+      editUserName?.focus();
+    });
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!profileEditor || profileEditorPanel?.classList.contains('hidden') || !(event.target instanceof Node)) return;
+      if (!profileEditor.contains(event.target)) closeProfileEditor();
+    };
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer);
+    document.addEventListener('astro:before-swap', () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer);
+    }, { once: true });
+
+    profileEditor?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      closeProfileEditor();
+      profileEditorToggle?.focus();
+    });
+
+    profileEditorCancel?.addEventListener('click', () => {
+      closeProfileEditor();
+      profileEditorToggle?.focus();
+    });
+
+    profileFiles.forEach((input) => {
+      input.addEventListener('change', () => {
+        const label = root.querySelector<HTMLElement>(`[data-profile-file-name="${input.name}"]`);
+        if (!label) return;
+        const fileName = input.files?.[0]?.name ?? 'Elegir nueva imagen';
+        label.textContent = fileName;
+        label.title = fileName;
+      });
+    });
+
+    profileEditorForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      profileEditorError?.classList.add('hidden');
+      if (profileEditorSave) profileEditorSave.disabled = true;
+
+      const data = new FormData(profileEditorForm);
+      const photo = data.get('photo');
+      const bannerFile = data.get('banner');
+
+      try {
+        const profile = await updateProfile({
+          userName: String(data.get('userName') ?? '').trim(),
+          firstName: String(data.get('firstName') ?? '').trim() || undefined,
+          lastName: String(data.get('lastName') ?? '').trim() || undefined,
+          photo: photo instanceof File && photo.size > 0 ? photo : undefined,
+          banner: bannerFile instanceof File && bannerFile.size > 0 ? bannerFile : undefined,
+        });
+        profileEditorForm.reset();
+        profileFiles.forEach((input) => {
+          const label = root.querySelector<HTMLElement>(`[data-profile-file-name="${input.name}"]`);
+          if (label) {
+            label.textContent = 'Elegir nueva imagen';
+            label.removeAttribute('title');
+          }
+        });
+        renderProfile(profile);
+        closeProfileEditor();
+      } catch (error) {
+        if (profileEditorError) {
+          profileEditorError.textContent = error instanceof Error ? error.message : 'No se pudieron guardar los cambios.';
+          profileEditorError.classList.remove('hidden');
+        }
+      } finally {
+        if (profileEditorSave) profileEditorSave.disabled = false;
+      }
+    });
+
+    function renderPurchases(purchases: Purchase[], products: Product[]) {
+      if (!purchasesList) return;
+      purchasesList.replaceChildren();
+      if (profilePurchaseCount) profilePurchaseCount.textContent = String(purchases.length);
+      purchasesEmpty?.classList.toggle('hidden', purchases.length > 0);
+      purchasesList.classList.toggle('hidden', purchases.length === 0);
+
+      const productNames = new Map(products.map((product) => [product.id, product.name]));
+
+      for (const purchase of purchases) {
+        const meta = statusFor(purchase.status);
+        const card = document.createElement('article');
+        card.className = 'glass flex flex-col gap-4 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between';
+
+        const left = document.createElement('div');
+        left.className = 'min-w-0 space-y-2';
+
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center gap-2';
+        const badge = document.createElement('span');
+        badge.className = `rounded-md border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${meta.className}`;
+        badge.textContent = meta.label;
+        const date = document.createElement('span');
+        date.className = 'text-xs text-muted';
+        date.textContent = formatDate(purchase.paidAt ?? purchase.register);
+        top.append(badge, date);
+
+        const title = document.createElement('p');
+        title.className = 'text-sm font-semibold text-white';
+        const names = purchase.products
+          .map((id) => productNames.get(id) ?? `Producto ${id.slice(0, 8)}`)
+          .join(' · ');
+        title.textContent = names || 'Compra de Skys';
+
+        const reference = document.createElement('p');
+        reference.className = 'truncate font-mono text-[10px] text-muted/70';
+        reference.textContent = `Pedido ${purchase.id}`;
+
+        left.append(top, title, reference);
+
+        const right = document.createElement('div');
+        right.className = 'flex shrink-0 items-center justify-between gap-6 sm:flex-col sm:items-end sm:gap-1';
+        const total = document.createElement('span');
+        total.className = 'font-display text-lg font-bold text-white';
+        total.textContent = formatPrice(purchase.totalPrice, purchase.currency);
+        const items = document.createElement('span');
+        items.className = 'text-xs text-muted';
+        items.textContent = `${purchase.products.length} ${purchase.products.length === 1 ? 'película' : 'películas'}`;
+        right.append(total, items);
+
+        card.append(left, right);
+        purchasesList.append(card);
+      }
+    }
+
+    async function loadPurchases() {
+      purchasesLoading?.classList.remove('hidden');
+      purchasesError?.classList.add('hidden');
+      purchasesEmpty?.classList.add('hidden');
+      purchasesList?.classList.add('hidden');
+
+      try {
+        const [purchases, products] = await Promise.all([listPurchases(), listProducts()]);
+        renderPurchases(purchases, products);
+      } catch (error) {
+        purchasesError?.classList.remove('hidden');
+        if (purchasesError) {
+          purchasesError.textContent = error instanceof Error ? error.message : 'No se pudieron cargar tus compras.';
+        }
+      } finally {
+        purchasesLoading?.classList.add('hidden');
+      }
+    }
+
+    async function loadAccount() {
+      if (!root) return;
+      try {
+        const profile = await getProfile();
+        renderProfile(profile);
+        if (profileListCount) profileListCount.textContent = String(readList().length);
+
+        loading?.classList.add('hidden');
+        guest?.classList.add('hidden');
+        content?.classList.remove('hidden');
+        void loadPurchases();
+      } catch (error) {
+        clearSession();
+        showGuest();
+      }
+    }
+
+    refreshButton?.addEventListener('click', () => void loadPurchases());
+    void loadAccount();
+  }
+
+  onPageLoad('account-page', initAccountPage);
+</script>

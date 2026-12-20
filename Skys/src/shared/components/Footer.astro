@@ -1,0 +1,58 @@
+---
+import Brand from './Brand.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer data-site-footer class="mt-20 border-t border-white/[0.06] bg-ink-soft/60">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+    <div>
+      <Brand />
+      <p class="mt-4 max-w-xs text-sm leading-6 text-muted">
+        Historias que vuelan más alto. Descubre, guarda y disfruta tus películas favoritas en un solo lugar.
+      </p>
+      <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-panel px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
+        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+        Cine para cada momento
+      </p>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">Explorar</h3>
+      <ul class="space-y-2.5 text-sm text-cream/75">
+        <li><a href="/" class="hover:text-brand">Inicio</a></li>
+        <li><a href="/search" class="hover:text-brand">Películas</a></li>
+        <li><a href="/store" class="hover:text-brand">Tienda</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">Tu cuenta</h3>
+      <ul class="space-y-2.5 text-sm text-cream/75">
+        <li><a href="/account" data-auth-only class="hover:text-brand">Mi cuenta</a></li>
+        <li><a href="/list" data-auth-only class="hover:text-brand">Mi lista</a></li>
+        <li><a href="/account" data-auth-only class="hover:text-brand">Mis compras</a></li>
+        <li><a href="/login" data-guest-only class="hover:text-brand">Iniciar sesión</a></li>
+        <li><a href="/login#signup" data-guest-only class="hover:text-brand">Crear cuenta</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">Compra segura</h3>
+      <p class="text-sm leading-6 text-muted">
+        Finaliza tus compras en una pasarela de pago protegida y consulta el estado de tus pedidos desde tu cuenta.
+      </p>
+      <a href="/store" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-brand transition hover:text-white">
+        Visitar la tienda
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/[0.06]">
+    <div class="container-page flex flex-col gap-2 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Skys. Todos los derechos reservados.</p>
+      <p>Disfruta tus películas favoritas donde y cuando quieras.</p>
+    </div>
+  </div>
+</footer>

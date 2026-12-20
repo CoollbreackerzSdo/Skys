@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../app/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pago cancelado — Skys"
+  description="El pago fue cancelado y no se realizó ningún cargo. Tu carrito sigue disponible en Skys."
+>
+  <section class="container-page flex min-h-[72vh] flex-col items-center justify-center py-12 text-center">
+    <div class="grid h-20 w-20 place-items-center rounded-full border border-amber-400/30 bg-amber-400/15 text-amber-200">
+      <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </div>
+
+    <p class="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-amber-200">Skys · Checkout</p>
+    <h1 class="mt-2 text-3xl font-black tracking-[-0.04em] text-cream sm:text-5xl">Pago cancelado</h1>
+    <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
+      No se realizó ningún cargo a tu cuenta. Tu carrito sigue disponible para que puedas completar la compra cuando quieras.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/store" class="btn-primary">Volver a la tienda</a>
+      <a href="/" class="btn-ghost">Ir al inicio</a>
+    </div>
+  </section>
+</BaseLayout>

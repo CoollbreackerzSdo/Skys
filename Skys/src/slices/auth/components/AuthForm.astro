@@ -1,0 +1,193 @@
+<div class="w-full max-w-md" data-auth-form>
+  <div class="mb-7 flex rounded-lg border border-white/[0.08] bg-ink-soft p-1">
+    <button type="button" data-tab="signin" class="flex-1 rounded-md bg-brand px-4 py-2.5 text-sm font-bold text-ink transition">Entrar</button>
+    <button type="button" data-tab="signup" class="flex-1 rounded-md px-4 py-2.5 text-sm font-semibold text-muted transition hover:text-white">Crear cuenta</button>
+  </div>
+
+  <div data-error class="mb-5 hidden rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-200"></div>
+
+  <form data-form="signin" class="space-y-4">
+    <div>
+      <label class="label" for="signin-email">Correo electrónico o usuario</label>
+      <input id="signin-email" name="email" type="text" autocomplete="username" required class="field" placeholder="tu@correo.com" />
+    </div>
+    <div>
+      <label class="label" for="signin-password">Contraseña</label>
+      <input id="signin-password" name="password" type="password" autocomplete="current-password" required class="field" placeholder="••••••••" />
+    </div>
+    <button type="submit" class="btn-primary w-full py-3">Entrar a Skys</button>
+    <p class="text-center text-xs text-muted">Tu cuenta te permite guardar tus películas favoritas y revisar tus compras.</p>
+  </form>
+
+  <form data-form="signup" enctype="multipart/form-data" class="hidden space-y-4">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="label" for="signup-first">Nombre</label>
+        <input id="signup-first" name="firstName" type="text" autocomplete="given-name" class="field" placeholder="Tu nombre" />
+      </div>
+      <div>
+        <label class="label" for="signup-last">Apellido</label>
+        <input id="signup-last" name="lastName" type="text" autocomplete="family-name" class="field" placeholder="Tu apellido" />
+      </div>
+    </div>
+    <div>
+      <label class="label" for="signup-user">Usuario</label>
+      <input id="signup-user" name="userName" type="text" autocomplete="username" required maxlength="50" class="field" placeholder="tu_usuario" />
+    </div>
+    <div>
+      <label class="label" for="signup-email">Correo electrónico</label>
+      <input id="signup-email" name="email" type="email" autocomplete="email" required class="field" placeholder="tu@correo.com" />
+    </div>
+    <div>
+      <label class="label" for="signup-password">Contraseña</label>
+      <input id="signup-password" name="password" type="password" autocomplete="new-password" required class="field" placeholder="Mínimo 8 caracteres" />
+      <p class="mt-2 text-xs text-muted">Debe tener 8+ caracteres, 2 mayúsculas, 1 minúscula y 1 número.</p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <input id="signup-photo" name="photo" type="file" accept="image/*" class="peer sr-only" data-file-input />
+        <label for="signup-photo" class="block cursor-pointer rounded-lg peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand/60">
+          <span class="label !mb-2 normal-case tracking-normal">Foto de perfil <span class="font-normal text-muted/70">(opcional)</span></span>
+          <span class="flex min-h-[68px] items-center gap-3 rounded-lg border border-line bg-ink-soft px-3 py-2.5 transition hover:border-brand/50 hover:bg-white/[0.03]">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/[0.08] bg-panel text-brand">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4" /><path d="M20 16.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-3" /></svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span data-file-name="photo" class="block truncate text-xs font-semibold text-cream">Elegir imagen</span>
+              <span class="mt-1 block text-[10px] text-muted">PNG, JPG o WebP</span>
+            </span>
+          </span>
+        </label>
+      </div>
+      <div>
+        <input id="signup-banner" name="banner" type="file" accept="image/*" class="peer sr-only" data-file-input />
+        <label for="signup-banner" class="block cursor-pointer rounded-lg peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-brand/60">
+          <span class="label !mb-2 normal-case tracking-normal">Banner <span class="font-normal text-muted/70">(opcional)</span></span>
+          <span class="flex min-h-[68px] items-center gap-3 rounded-lg border border-line bg-ink-soft px-3 py-2.5 transition hover:border-brand/50 hover:bg-white/[0.03]">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/[0.08] bg-panel text-brand">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4" /><path d="M20 16.5v3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-3" /></svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span data-file-name="banner" class="block truncate text-xs font-semibold text-cream">Elegir imagen</span>
+              <span class="mt-1 block text-[10px] text-muted">PNG, JPG o WebP</span>
+            </span>
+          </span>
+        </label>
+      </div>
+    </div>
+    <button type="submit" class="btn-primary w-full py-3">Crear mi cuenta</button>
+  </form>
+</div>
+
+<script>
+  import { signIn, signUp } from '../api';
+  import { onPageLoad } from '../../../shared/lib/dom';
+
+  function redirectTarget(): string {
+    const value = new URLSearchParams(window.location.search).get('returnTo');
+    if (value && value.startsWith('/') && !value.startsWith('//')) return value;
+    return '/';
+  }
+
+  function initAuthForm() {
+    const root = document.querySelector<HTMLElement>('[data-auth-form]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const error = root.querySelector<HTMLElement>('[data-error]');
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const forms = root.querySelectorAll<HTMLFormElement>('[data-form]');
+    const fileInputs = root.querySelectorAll<HTMLInputElement>('[data-file-input]');
+
+    fileInputs.forEach((input) => {
+      input.addEventListener('change', () => {
+        const name = root.querySelector<HTMLElement>(`[data-file-name="${input.name}"]`);
+        if (!name) return;
+        const fileName = input.files?.[0]?.name ?? 'Elegir imagen';
+        name.textContent = fileName;
+        name.title = fileName;
+      });
+    });
+
+    const showError = (message: string) => {
+      if (!error) return;
+      error.textContent = message;
+      error.classList.remove('hidden');
+    };
+
+    const clearError = () => error?.classList.add('hidden');
+
+    const setActiveTab = (target: string) => {
+      clearError();
+      tabs.forEach((item) => {
+        const active = item.dataset.tab === target;
+        item.classList.toggle('bg-brand', active);
+        item.classList.toggle('text-ink', active);
+        item.classList.toggle('text-muted', !active);
+      });
+      forms.forEach((form) => form.classList.toggle('hidden', form.dataset.form !== target));
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        if (!target) return;
+        if ([...forms].some((form) => form.dataset.form === target && !form.classList.contains('hidden'))) {
+          clearError();
+          return;
+        }
+
+        const update = () => setActiveTab(target);
+        if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const page = document.documentElement;
+          page.classList.add('auth-form-switching');
+          const transition = document.startViewTransition(update);
+          const clearTransitionClass = () => page.classList.remove('auth-form-switching');
+          void transition.finished.then(clearTransitionClass, clearTransitionClass);
+        } else {
+          update();
+        }
+      });
+    });
+
+    if (window.location.hash === '#signup') {
+      setActiveTab('signup');
+    }
+
+    forms.forEach((form) => {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearError();
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (button) button.disabled = true;
+
+        const data = new FormData(form);
+        try {
+          if (form.dataset.form === 'signin') {
+            await signIn(String(data.get('email') ?? ''), String(data.get('password') ?? ''));
+          } else {
+            const photo = data.get('photo');
+            const banner = data.get('banner');
+            await signUp({
+              email: String(data.get('email') ?? ''),
+              userName: String(data.get('userName') ?? ''),
+              password: String(data.get('password') ?? ''),
+              firstName: String(data.get('firstName') ?? '') || undefined,
+              lastName: String(data.get('lastName') ?? '') || undefined,
+              photo: photo instanceof File && photo.size > 0 ? photo : undefined,
+              banner: banner instanceof File && banner.size > 0 ? banner : undefined,
+            });
+          }
+          window.location.href = redirectTarget();
+        } catch (exception) {
+          const message = exception instanceof Error ? exception.message : 'No se pudo completar la operación.';
+          showError(message);
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+    });
+  }
+
+  onPageLoad('auth-form', initAuthForm);
+</script>

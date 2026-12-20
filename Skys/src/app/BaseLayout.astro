@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../app/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../slices/catalog/components/Header.astro';
+import Footer from '../shared/components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  wide?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title = 'Skys — Historias que vuelan más alto',
+  description = 'Skys es una experiencia de streaming inspirada en el mejor cine de animación. Descubre, guarda y compra películas desde un solo lugar.',
+  wide = false,
+  hideFooter = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101118" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <ClientRouter />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen">
+    <Header />
+    <script>
+      import { initAuthVisibility } from '../shared/lib/authVisibility';
+      import { onPageLoad } from '../shared/lib/dom';
+      import { initImageLoading } from '../shared/lib/imageLoading';
+
+      initAuthVisibility();
+      onPageLoad('image-loading', initImageLoading);
+    </script>
+    <main class:list={['relative', wide ? '' : 'pt-16']}>
+      <slot />
+    </main>
+    {!hideFooter && <Footer />}
+  </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import type { CatalogItem } from '../data/catalog';
+import { formatRuntime } from '../../../shared/lib/format';
+
+interface Props {
+  movie: CatalogItem;
+}
+
+const { movie } = Astro.props;
+---
+
+<section class="relative isolate flex min-h-[76vh] items-end overflow-hidden pb-20 pt-28 sm:min-h-[82vh] sm:pb-28 sm:pt-36" data-hero>
+  <div data-image-frame data-image-state="loading" class="absolute inset-0 -z-20 isolate overflow-hidden bg-panel-soft">
+    <img
+      src={movie.backdrop}
+      alt=""
+      data-image-loading
+      class="h-full w-full object-cover object-center"
+      fetchpriority="high"
+      referrerpolicy="no-referrer"
+    />
+    <span data-image-shimmer aria-hidden="true"></span>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-ink/30"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/15"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-transparent to-ink/50"></div>
+
+  <div class="container-page relative">
+    <div class="max-w-3xl animate-fade-up">
+      <h1 class="text-4xl font-extrabold leading-[0.94] tracking-[-0.045em] text-white sm:text-6xl lg:text-8xl">
+        {movie.title}
+      </h1>
+      <p class="mt-2.5 font-serif text-base italic text-white/50 sm:text-lg">{movie.originalTitle}</p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-white/70 sm:text-sm">
+        <span class="font-bold text-white">{movie.year}</span>
+        <span class="h-1 w-1 rounded-full bg-white/30"></span>
+        <span>{formatRuntime(movie.runtime)}</span>
+        <span class="h-1 w-1 rounded-full bg-white/30"></span>
+        <span class="text-emerald-300">{movie.score}% coincidencia</span>
+        <span class="h-1 w-1 rounded-full bg-white/30"></span>
+        <span class="rounded border border-white/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/70">HD</span>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        {movie.genres.map((genre) => (
+          <span class="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-medium text-white/75">{genre}</span>
+        ))}
+      </div>
+
+      <p class="mt-5 line-clamp-3 max-w-2xl text-sm leading-7 text-white/70 sm:text-[15px]">
+        {movie.description}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href={`/title/${movie.id}`} class="btn-primary px-6 py-3">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+          Ver detalles
+        </a>
+        <a href={`/store?title=${encodeURIComponent(movie.title)}`} class="btn-ghost px-6 py-3">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V7a6 6 0 0 1 12 0v1" /><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z" /></svg>
+          Comprar película
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

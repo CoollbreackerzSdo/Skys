@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+import AuthForm from '../slices/auth/components/AuthForm.astro';
+import { featured } from '../slices/catalog/data/catalog';
+---
+
+<BaseLayout
+  title="Entrar — Skys"
+  description="Inicia sesión o crea tu cuenta de Skys para guardar tus películas favoritas y comprarlas en la tienda."
+>
+  <section class="relative isolate overflow-hidden py-8 sm:py-12">
+    <div data-image-frame data-image-state="loading" class="absolute inset-0 -z-20 isolate overflow-hidden bg-panel-soft">
+      <img src={featured.backdrop} alt="" data-image-loading class="h-full w-full object-cover opacity-25" referrerpolicy="no-referrer" />
+      <span data-image-shimmer aria-hidden="true"></span>
+    </div>
+    <div class="absolute inset-0 -z-10 bg-ink/65"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/45"></div>
+
+    <div class="container-page grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,440px)]">
+      <div class="animate-fade-up">
+        <p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-brand">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+          Tu espacio en Skys
+        </p>
+        <h1 class="mt-3 max-w-xl text-3xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-5xl">
+          Historias que vuelan más alto, guardadas para ti.
+        </h1>
+        <p class="mt-4 max-w-lg text-sm leading-7 text-muted sm:text-base">
+          Crea tu cuenta para armar tu lista personal, comprar películas en la tienda y seguir el estado de tus pedidos desde un solo lugar.
+        </p>
+
+        <ul class="mt-8 max-w-lg space-y-3">
+          <li class="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-panel/70 px-4 py-3 text-sm text-cream/85">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-brand/25 bg-brand/10 text-brand">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>
+            </span>
+            Guarda tus películas favoritas en Mi lista.
+          </li>
+          <li class="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-panel/70 px-4 py-3 text-sm text-cream/85">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-brand/25 bg-brand/10 text-brand">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>
+            </span>
+            Compra películas con pago seguro y precios en USD.
+          </li>
+          <li class="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-panel/70 px-4 py-3 text-sm text-cream/85">
+            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-brand/25 bg-brand/10 text-brand">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>
+            </span>
+            Consulta el historial y estado de tus compras.
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-panel glass rounded-xl p-5 shadow-2xl shadow-black/40 sm:p-7">
+        <AuthForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

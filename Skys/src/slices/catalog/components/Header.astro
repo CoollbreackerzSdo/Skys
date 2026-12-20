@@ -1,0 +1,57 @@
+---
+import AuthMenu from '../../auth/components/AuthMenu.astro';
+import Brand from '../../../shared/components/Brand.astro';
+
+const pathname = Astro.url.pathname;
+const isAccountPage = pathname === '/account';
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/search', label: 'Películas' },
+  { href: '/list', label: 'Mi lista', authOnly: true },
+  { href: '/store', label: 'Tienda' },
+];
+---
+
+<header
+  data-site-header
+  class:list={[
+    'fixed inset-x-0 top-0 z-50 border-b border-white/[0.06]',
+    isAccountPage ? 'bg-ink/40 backdrop-blur-md' : 'bg-ink/90 backdrop-blur-xl',
+  ]}
+>
+  <div class="container-page flex h-16 items-center gap-3 sm:gap-5">
+    <Brand />
+
+    <nav class="hidden items-center gap-0.5 md:flex" aria-label="Principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          data-auth-only={link.authOnly ? 'true' : undefined}
+          class:list={[
+            'relative rounded-md px-3 py-2 text-[13px] font-medium transition',
+            pathname === link.href ? 'bg-white/[0.06] text-white' : 'text-muted hover:bg-white/[0.04] hover:text-white',
+          ]}
+        >
+          {link.label}
+          {pathname === link.href && <span class="absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full bg-brand"></span>}
+        </a>
+      ))}
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      <form action="/search" method="get" class="hidden items-center gap-2 rounded-lg border border-white/[0.08] bg-panel px-3 py-2 transition focus-within:border-brand/50 lg:flex">
+        <svg class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input name="q" type="search" placeholder="Buscar películas..." class="w-32 bg-transparent text-xs text-cream outline-none placeholder:text-muted/70 xl:w-44" />
+        <button type="submit" class="rounded-md border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted transition hover:border-brand/40 hover:text-white">
+          Buscar
+        </button>
+      </form>
+
+      <a href="/search" class="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.08] bg-panel text-muted transition hover:border-brand/40 hover:text-white lg:hidden" aria-label="Buscar">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      </a>
+
+      <AuthMenu />
+    </div>
+  </div>
+</header>

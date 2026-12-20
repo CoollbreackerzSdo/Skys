@@ -1,0 +1,16 @@
+---
+import type { CatalogItem } from '../data/catalog';
+import { movieCardMarkup, type CardVariant } from '../lib/card';
+
+interface Props {
+  movie: CatalogItem;
+  rank?: number;
+  fluid?: boolean;
+  variant?: CardVariant;
+}
+
+const { movie, rank, fluid = false, variant = 'poster' } = Astro.props;
+const html = movieCardMarkup(movie, { rank, fluid, variant });
+---
+
+<Fragment set:html={html} />

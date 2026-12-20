@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../app/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pago completado — Skys"
+  description="Gracias por tu compra en Skys. Revisa el estado de tu pago y tus compras."
+>
+  <section data-success-page class="container-page flex min-h-[72vh] flex-col items-center justify-center py-12 text-center">
+    <div class="grid h-20 w-20 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/15 text-emerald-300 shadow-2xl shadow-emerald-500/10">
+      <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>
+    </div>
+
+    <p class="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-300">Skys · Checkout</p>
+    <h1 data-success-title class="mt-2 max-w-2xl text-3xl font-black tracking-[-0.04em] text-cream sm:text-5xl">¡Gracias por tu compra!</h1>
+    <p data-success-message class="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
+      Estamos consultando el estado de tu compra con la pasarela de pago. En unos momentos aparecerá actualizada en tu cuenta.
+    </p>
+
+    <div data-success-status class="mt-8 w-full max-w-xl text-left"></div>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/account" data-auth-only class="btn-primary">Ver mis compras</a>
+      <a href="/store" class="btn-ghost">Seguir explorando</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { onPageLoad } from '../../shared/lib/dom';
+  import { formatDate, formatPrice } from '../../shared/lib/format';
+  import { readSession } from '../../shared/lib/session';
+  import { listProducts, listPurchases, type Product, type Purchase } from '../../slices/payments/api';
+  import { clearCart } from '../../slices/payments/cart';
+  import { statusFor } from '../../slices/payments/lib/status';
+
+  function initSuccessPage() {
+    const root = document.querySelector<HTMLElement>('[data-success-page]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    clearCart();
+
+    const title = root.querySelector<HTMLElement>('[data-success-title]');
+    const message = root.querySelector<HTMLElement>('[data-success-message]');
+    const container = root.querySelector<HTMLElement>('[data-success-status]');
+    if (!container) return;
+
+    if (!readSession()) {
+      container.innerHTML = '';
+      const note = document.createElement('p');
+      note.className = 'rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center text-sm text-muted';
+      note.textContent = 'Inicia sesión para consultar el estado y el detalle de esta compra.';
+      container.append(note);
+      return;
+    }
+
+    function renderPurchase(purchase: Purchase, products: Product[]) {
+      if (!container) return;
+      const meta = statusFor(purchase.status);
+      const names = new Map(products.map((product) => [product.id, product.name]));
+      const card = document.createElement('article');
+      card.className = 'glass rounded-2xl p-5';
+
+      const top = document.createElement('div');
+      top.className = 'flex flex-wrap items-center justify-between gap-3';
+      const badge = document.createElement('span');
+      badge.className = `inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${meta.className}`;
+      const dot = document.createElement('span');
+      dot.className = `h-1.5 w-1.5 rounded-full ${meta.dotClassName}`;
+      badge.append(dot, document.createTextNode(meta.label));
+      const total = document.createElement('span');
+      total.className = 'text-lg font-black text-cream';
+      total.textContent = formatPrice(purchase.totalPrice, purchase.currency);
+      top.append(badge, total);
+
+      const list = document.createElement('p');
+      list.className = 'mt-4 text-sm font-semibold text-cream';
+      list.textContent = purchase.products
+        .map((id) => names.get(id) ?? `Producto ${id.slice(0, 8)}`)
+        .join(' · ') || 'Compra de Skys';
+
+      const details = document.createElement('div');
+      details.className = 'mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted';
+      const reference = document.createElement('span');
+      reference.className = 'truncate font-mono text-[10px] text-muted/70';
+      reference.textContent = `Pedido ${purchase.id}`;
+      const date = document.createElement('span');
+      date.textContent = purchase.paidAt ? `Pagado el ${formatDate(purchase.paidAt)}` : `Creado el ${formatDate(purchase.register)}`;
+      details.append(reference, date);
+
+      card.append(top, list, details);
+      container.replaceChildren(card);
+    }
+
+    async function loadStatus() {
+      try {
+        const [purchases, products] = await Promise.all([listPurchases(), listProducts()]);
+        if (purchases.length === 0) {
+          if (title) title.textContent = '¡Gracias por tu compra!';
+          if (message) message.textContent = 'Si el pago se completó, la compra aparecerá en tu cuenta en unos momentos.';
+          return;
+        }
+
+        const latest = purchases[0];
+        renderPurchase(latest, products);
+
+        const normalized = latest.status.toLowerCase();
+        if (normalized === 'paid') {
+          if (title) title.textContent = '¡Pago completado!';
+          if (message) message.textContent = 'Tu compra fue confirmada. Ya puedes disfrutar tu película y revisar el detalle en tu cuenta.';
+        } else if (normalized === 'pending') {
+          if (title) title.textContent = 'Estamos confirmando tu pago';
+          if (message) message.textContent = 'Tu compra quedó registrada como pendiente. El estado cambiará a pagado cuando la pasarela nos confirme el pago.';
+        } else if (normalized === 'failed' || normalized === 'canceled') {
+          if (title) title.textContent = 'El pago no se completó';
+          if (message) message.textContent = 'No se pudo confirmar la compra. Puedes volver a la tienda e intentarlo nuevamente.';
+        } else {
+          if (title) title.textContent = '¡Gracias por tu compra!';
+          if (message) message.textContent = 'Puedes revisar el estado actualizado de tu compra en cualquier momento desde tu cuenta.';
+        }
+      } catch {
+        if (message) message.textContent = 'No pudimos consultar el estado en este momento. Revisa tu cuenta en unos segundos.';
+      }
+    }
+
+    void loadStatus();
+  }
+
+  onPageLoad('success-page', initSuccessPage);
+</script>

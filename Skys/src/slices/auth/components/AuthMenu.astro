@@ -1,0 +1,83 @@
+<div class="relative" data-auth-menu>
+  <a
+    href="/login"
+    data-auth-guest
+    data-guest-only
+    class="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-panel px-3.5 py-2 text-xs font-semibold text-white transition hover:border-brand/50 hover:text-brand"
+  >
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0" /><circle cx="12" cy="8" r="4" /></svg>
+    Entrar
+  </a>
+
+  <div data-auth-user data-auth-only class="hidden items-center gap-1.5">
+    <a href="/account" class="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-panel py-1 pl-1 pr-3 transition hover:border-brand/50">
+      <span data-auth-avatar class="grid h-7 w-7 place-items-center overflow-hidden rounded-md bg-brand text-xs font-black text-ink">S</span>
+      <span data-auth-name class="max-w-24 truncate text-xs font-semibold text-white">Mi cuenta</span>
+    </a>
+    <button
+      type="button"
+      data-auth-signout
+      class="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.08] bg-panel text-muted transition hover:border-brand/40 hover:text-white"
+      aria-label="Cerrar sesión"
+      title="Cerrar sesión"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { getProfile, signOut } from '../api';
+  import { onPageLoad } from '../../../shared/lib/dom';
+  import { readSession } from '../../../shared/lib/session';
+  import { assetUrl } from '../../../shared/lib/api';
+
+  async function initAuthMenu() {
+    const root = document.querySelector<HTMLElement>('[data-auth-menu]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const guest = root.querySelector<HTMLElement>('[data-auth-guest]');
+    const user = root.querySelector<HTMLElement>('[data-auth-user]');
+    const name = root.querySelector<HTMLElement>('[data-auth-name]');
+    const avatar = root.querySelector<HTMLElement>('[data-auth-avatar]');
+    const signOutButton = root.querySelector<HTMLButtonElement>('[data-auth-signout]');
+
+    const session = readSession();
+    if (!session) {
+      guest?.classList.remove('hidden');
+      user?.classList.add('hidden');
+      user?.classList.remove('flex');
+      return;
+    }
+
+    guest?.classList.add('hidden');
+    user?.classList.remove('hidden');
+    user?.classList.add('flex');
+
+    try {
+      const profile = await getProfile();
+      if (name) name.textContent = profile.userName || profile.email;
+      if (avatar) {
+        const photo = assetUrl(profile.photoId);
+        avatar.textContent = (profile.userName || profile.email).slice(0, 1).toUpperCase();
+        if (photo) {
+          avatar.style.backgroundImage = `url(${photo})`;
+          avatar.style.backgroundSize = 'cover';
+          avatar.style.backgroundPosition = 'center';
+          avatar.textContent = '';
+        }
+      }
+    } catch {
+      if (name) name.textContent = 'Mi cuenta';
+    }
+
+    signOutButton?.addEventListener('click', async () => {
+      signOutButton.disabled = true;
+      await signOut();
+      window.location.href = '/';
+    });
+  }
+
+  onPageLoad('auth-menu', initAuthMenu);
+</script>

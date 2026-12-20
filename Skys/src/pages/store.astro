@@ -1,0 +1,461 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Tienda — Skys"
+  description="Compra películas seleccionadas en la tienda de Skys y completa el pago en una pasarela segura."
+>
+  <div data-store-page>
+    <section class="container-page pb-4 pt-6 sm:pt-8">
+      <div class="relative overflow-hidden rounded-xl border border-white/[0.08] bg-panel p-6 sm:p-9">
+        <div class="absolute -right-16 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl"></div>
+        <div class="absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-accent/10 blur-3xl"></div>
+        <div class="relative max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand">Tienda Skys</p>
+          <h1 class="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-5xl">Tus películas, para siempre</h1>
+          <p class="mt-3 text-sm leading-6 text-muted sm:text-base">
+            Elige tus títulos favoritos, agrégalos al carrito y finaliza la compra de forma segura. Al pagar serás redirigido a una pasarela de pago externa y luego volverás a Skys.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-ink-soft px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+              Precios en USD
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-ink-soft px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Pago seguro
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-ink-soft px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+              <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+              Acceso desde tu cuenta
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-page pb-12 pt-4">
+      <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div>
+          <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Catálogo</p>
+              <h2 class="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl" data-store-title>Películas disponibles</h2>
+              <p class="mt-1 text-xs text-muted" data-store-count></p>
+            </div>
+            <label class="relative w-full max-w-xs">
+              <span class="sr-only">Filtrar productos</span>
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input data-store-search type="search" placeholder="Filtrar por título..." class="field py-2.5! pl-10! text-xs" />
+            </label>
+          </div>
+
+          <div data-products-loading class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {Array.from({ length: 3 }).map(() => (
+              <div class="glass overflow-hidden rounded-lg">
+                <div class="skeleton aspect-video rounded-none!"></div>
+                <div class="space-y-3 p-4">
+                  <div class="skeleton h-4 w-2/3"></div>
+                  <div class="skeleton h-3 w-full"></div>
+                  <div class="skeleton h-3 w-4/5"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div data-store-error class="hidden rounded-xl border border-rose-400/30 bg-rose-400/10 p-5 text-sm text-rose-200">
+            <p data-store-error-message>No se pudo cargar la tienda.</p>
+            <button type="button" data-store-retry class="btn-ghost mt-4 py-2! text-xs">Reintentar</button>
+          </div>
+
+          <div data-products-grid class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+
+          <div data-products-filter-empty class="hidden rounded-xl border border-dashed border-white/15 bg-panel px-6 py-12 text-center">
+            <h3 class="text-base font-bold text-white">Sin coincidencias</h3>
+            <p class="mt-2 text-sm text-muted">No hay productos que coincidan con el filtro actual.</p>
+          </div>
+
+          <div data-products-empty class="hidden rounded-xl border border-dashed border-white/15 bg-panel px-6 py-14 text-center">
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-white/10 bg-ink-soft text-muted">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V7a6 6 0 0 1 12 0v1" /><path d="M4 8h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 8Z" /></svg>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-white">La tienda aún no tiene productos</h3>
+            <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
+              Muy pronto encontrarás aquí nuevas películas para comprar. Vuelve en un rato o recarga la tienda.
+            </p>
+            <button type="button" data-store-reload class="btn-ghost mt-5">Recargar tienda</button>
+          </div>
+        </div>
+
+        <aside class="lg:sticky lg:top-24">
+          <div class="glass rounded-xl p-5">
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="text-base font-bold text-white">Tu carrito</h2>
+              <span data-cart-count class="rounded-md border border-brand/25 bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand">0</span>
+            </div>
+
+            <div data-cart-items class="mt-4 space-y-2.5"></div>
+
+            <div data-cart-empty class="mt-4 rounded-lg border border-dashed border-white/10 bg-ink-soft/50 px-4 py-6 text-center text-xs leading-5 text-muted">
+              Tu carrito está vacío. Agrega una película para comenzar.
+            </div>
+
+            <div class="mt-5 space-y-2 border-t border-white/[0.08] pt-4 text-sm">
+              <div class="flex items-center justify-between text-muted">
+                <span>Subtotal</span>
+                <span data-cart-subtotal class="font-display text-base font-bold text-white">$0.00</span>
+              </div>
+              <p class="text-[11px] leading-4 text-muted">Impuestos no incluidos. Serás redirigido a una pasarela de pago segura para completar la compra.</p>
+            </div>
+
+            <button type="button" data-checkout data-auth-only class="btn-primary mt-4 w-full" disabled>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              <span data-checkout-label>Finalizar compra</span>
+            </button>
+            <a href="/login?returnTo=%2Fstore" data-guest-only class="btn-primary mt-4 w-full">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+              Inicia sesión para comprar
+            </a>
+            <p data-checkout-error class="mt-3 hidden rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-xs text-rose-200"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { ApiError } from '../shared/lib/api';
+  import { onPageLoad } from '../shared/lib/dom';
+  import { formatPrice } from '../shared/lib/format';
+  import { clearSession, readSession } from '../shared/lib/session';
+  import { findCatalogByTitle, normalizeTitle } from '../slices/catalog/lib/catalog';
+  import { createCheckout, listProducts, type Product } from '../slices/payments/api';
+  import { addToCart, readCart, removeFromCart } from '../slices/payments/cart';
+
+  const checkIcon = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg>';
+
+  function initStorePage() {
+    const root = document.querySelector<HTMLElement>('[data-store-page]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const loading = root.querySelector<HTMLElement>('[data-products-loading]');
+    const errorBox = root.querySelector<HTMLElement>('[data-store-error]');
+    const errorMessage = root.querySelector<HTMLElement>('[data-store-error-message]');
+    const grid = root.querySelector<HTMLElement>('[data-products-grid]');
+    const empty = root.querySelector<HTMLElement>('[data-products-empty]');
+    const filterEmpty = root.querySelector<HTMLElement>('[data-products-filter-empty]');
+    const count = root.querySelector<HTMLElement>('[data-store-count]');
+    const title = root.querySelector<HTMLElement>('[data-store-title]');
+    const search = root.querySelector<HTMLInputElement>('[data-store-search]');
+    const retry = root.querySelector<HTMLButtonElement>('[data-store-retry]');
+    const reload = root.querySelector<HTMLButtonElement>('[data-store-reload]');
+
+    const cartItems = root.querySelector<HTMLElement>('[data-cart-items]');
+    const cartEmpty = root.querySelector<HTMLElement>('[data-cart-empty]');
+    const cartCount = root.querySelector<HTMLElement>('[data-cart-count]');
+    const cartSubtotal = root.querySelector<HTMLElement>('[data-cart-subtotal]');
+    const checkoutButton = root.querySelector<HTMLButtonElement>('[data-checkout]');
+    const checkoutLabel = root.querySelector<HTMLElement>('[data-checkout-label]');
+    const checkoutError = root.querySelector<HTMLElement>('[data-checkout-error]');
+
+    let products: Product[] = [];
+    let loadingProducts = false;
+    let checkingOut = false;
+
+    const initialTitle = new URLSearchParams(window.location.search).get('title');
+    if (search && initialTitle) search.value = initialTitle;
+
+    const controller = new AbortController();
+    window.addEventListener('skys:cart-change', () => renderCart(), { signal: controller.signal });
+    window.addEventListener('storage', () => renderCart(), { signal: controller.signal });
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
+
+    function showCheckoutError(message: string | null) {
+      if (!checkoutError) return;
+      if (!message) {
+        checkoutError.classList.add('hidden');
+        checkoutError.textContent = '';
+        return;
+      }
+      checkoutError.textContent = message;
+      checkoutError.classList.remove('hidden');
+    }
+
+    function createArtwork(product: Product): HTMLElement {
+      const media = document.createElement('div');
+      media.className = 'relative aspect-video overflow-hidden bg-gradient-to-br from-panel-soft via-ink-soft to-brand/15';
+      const catalogItem = findCatalogByTitle(product.name);
+
+      if (catalogItem) {
+        const img = document.createElement('img');
+        img.src = catalogItem.backdrop;
+        img.alt = product.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.className = 'h-full w-full object-cover transition duration-500 group-hover:brightness-110';
+        media.append(img);
+      } else {
+        const fallback = document.createElement('div');
+        fallback.className = 'grid h-full w-full place-items-center font-display text-5xl font-extrabold text-white/15';
+        fallback.textContent = product.name.slice(0, 1).toUpperCase();
+        media.append(fallback);
+      }
+
+      const shade = document.createElement('div');
+      shade.className = 'absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-ink/20';
+      media.append(shade);
+
+      const badge = document.createElement('span');
+      const soldOut = product.state.toLowerCase() !== 'stock';
+      badge.className = soldOut
+        ? 'absolute left-2.5 top-2.5 rounded-md border border-amber-400/25 bg-ink/80 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-amber-200 backdrop-blur-sm'
+        : 'absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-md border border-brand/25 bg-ink/80 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand backdrop-blur-sm';
+      if (soldOut) {
+        badge.textContent = 'Agotado';
+      } else {
+        const dot = document.createElement('span');
+        dot.className = 'h-1.5 w-1.5 rounded-full bg-brand';
+        badge.append(dot, document.createTextNode('Disponible'));
+      }
+      media.append(badge);
+
+      return media;
+    }
+
+    function createProductCard(product: Product): HTMLElement {
+      const soldOut = product.state.toLowerCase() !== 'stock';
+
+      const card = document.createElement('article');
+      card.className = 'glass group flex flex-col overflow-hidden rounded-lg transition duration-300 hover:border-brand/40 hover:shadow-glow';
+      card.dataset.productCard = '';
+      card.dataset.productId = product.id;
+
+      card.append(createArtwork(product));
+
+      const body = document.createElement('div');
+      body.className = 'flex flex-1 flex-col p-4';
+
+      const name = document.createElement('h3');
+      name.className = 'text-sm font-bold leading-snug text-white';
+      name.textContent = product.name;
+      body.append(name);
+
+      const description = document.createElement('p');
+      description.className = 'mt-1.5 line-clamp-2 text-xs leading-5 text-muted';
+      description.textContent = product.description;
+      body.append(description);
+
+      const footer = document.createElement('div');
+      footer.className = 'mt-auto flex items-center justify-between gap-3 pt-4';
+
+      const price = document.createElement('span');
+      price.className = 'font-display text-base font-bold text-white';
+      price.textContent = formatPrice(product.price, product.currency);
+      footer.append(price);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.addProduct = product.id;
+      button.className = 'cursor-pointer inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition hover:border-brand/50 hover:bg-brand/10 hover:text-brand disabled:cursor-not-allowed disabled:opacity-60';
+      const label = document.createElement('span');
+      label.dataset.addLabel = '';
+      label.textContent = soldOut ? 'Agotado' : 'Agregar';
+      button.append(label);
+
+      if (soldOut) {
+        button.disabled = true;
+      } else {
+        button.addEventListener('click', () => addToCart(product.id));
+      }
+
+      footer.append(button);
+      body.append(footer);
+      card.append(body);
+      return card;
+    }
+
+    function syncAddButtons() {
+      if (!root) return;
+      const cart = new Set(readCart());
+      root.querySelectorAll<HTMLButtonElement>('[data-add-product]').forEach((button) => {
+        const product = products.find((item) => item.id === button.dataset.addProduct);
+        if (!product) return;
+        const soldOut = product.state.toLowerCase() !== 'stock';
+        const inCart = cart.has(product.id);
+        const label = button.querySelector<HTMLElement>('[data-add-label]');
+        button.disabled = soldOut || inCart;
+        button.classList.toggle('border-brand/50!', inCart);
+        button.classList.toggle('bg-brand/10!', inCart);
+        button.classList.toggle('text-brand!', inCart);
+        if (label) {
+          label.innerHTML = soldOut ? 'Agotado' : inCart ? `${checkIcon} En el carrito` : 'Agregar';
+        }
+      });
+    }
+
+    function renderCart() {
+      if (!cartItems || !cartEmpty || !cartSubtotal || !cartCount || !checkoutButton) return;
+
+      const cartIds = readCart();
+      const items = cartIds
+        .map((id) => products.find((product) => product.id === id))
+        .filter((product): product is Product => product !== undefined);
+
+      cartItems.replaceChildren();
+      cartEmpty.classList.toggle('hidden', items.length > 0);
+
+      for (const product of items) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 rounded-lg border border-white/[0.06] bg-ink-soft p-2';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'grid h-14 w-11 shrink-0 place-items-center overflow-hidden rounded-md bg-panel-soft text-sm font-black text-cream/30';
+        const catalogItem = findCatalogByTitle(product.name);
+        if (catalogItem) {
+          const img = document.createElement('img');
+          img.src = catalogItem.poster;
+          img.alt = '';
+          img.className = 'h-full w-full object-cover';
+          thumb.append(img);
+        } else {
+          thumb.textContent = product.name.slice(0, 1).toUpperCase();
+        }
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const itemName = document.createElement('p');
+        itemName.className = 'truncate text-xs font-semibold text-white';
+        itemName.textContent = product.name;
+        const itemPrice = document.createElement('p');
+        itemPrice.className = 'mt-1 text-xs text-muted';
+        itemPrice.textContent = formatPrice(product.price, product.currency);
+        info.append(itemName, itemPrice);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'grid h-8 w-8 shrink-0 place-items-center rounded-md text-muted transition hover:bg-brand/10 hover:text-brand';
+        remove.setAttribute('aria-label', `Quitar ${product.name}`);
+        remove.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>';
+        remove.addEventListener('click', () => removeFromCart(product.id));
+
+        row.append(thumb, info, remove);
+        cartItems.append(row);
+      }
+
+      const subtotal = items.reduce((total, product) => total + product.price, 0);
+      cartCount.textContent = String(items.length);
+      cartSubtotal.textContent = formatPrice(subtotal, items[0]?.currency ?? 'usd');
+      checkoutButton.disabled = items.length === 0 || checkingOut;
+      syncAddButtons();
+    }
+
+    function updateVisibility() {
+      if (!grid) return;
+      const query = normalizeTitle(search?.value ?? '');
+      const cards = [...grid.querySelectorAll<HTMLElement>('[data-product-card]')];
+      let visible = 0;
+
+      for (const card of cards) {
+        const product = products.find((item) => item.id === card.dataset.productId);
+        const haystack = normalizeTitle(`${product?.name ?? ''} ${product?.description ?? ''}`);
+        const show = !query || haystack.includes(query);
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      if (products.length === 0) {
+        empty?.classList.remove('hidden');
+        grid.classList.add('hidden');
+        filterEmpty?.classList.add('hidden');
+        if (title) title.textContent = 'Películas disponibles';
+        if (count) count.textContent = '';
+        return;
+      }
+
+      empty?.classList.add('hidden');
+      const hasVisible = visible > 0;
+      grid.classList.toggle('hidden', !hasVisible);
+      filterEmpty?.classList.toggle('hidden', hasVisible);
+      if (title) title.textContent = query ? `Resultados para “${search?.value.trim() ?? ''}”` : 'Películas disponibles';
+      if (count) count.textContent = `${visible} de ${products.length} productos`;
+    }
+
+    async function loadProducts() {
+      if (loadingProducts) return;
+      loadingProducts = true;
+      loading?.classList.remove('hidden');
+      errorBox?.classList.add('hidden');
+      empty?.classList.add('hidden');
+      filterEmpty?.classList.add('hidden');
+      grid?.classList.add('hidden');
+
+      try {
+        products = await listProducts();
+        if (!grid) return;
+        grid.replaceChildren(...products.map((product) => createProductCard(product)));
+        updateVisibility();
+        renderCart();
+      } catch (error) {
+        if (errorMessage) {
+          errorMessage.textContent = error instanceof Error ? error.message : 'No se pudo cargar la tienda.';
+        }
+        errorBox?.classList.remove('hidden');
+      } finally {
+        loadingProducts = false;
+        loading?.classList.add('hidden');
+      }
+    }
+
+    search?.addEventListener('input', updateVisibility);
+    retry?.addEventListener('click', () => void loadProducts());
+    reload?.addEventListener('click', () => void loadProducts());
+
+    checkoutButton?.addEventListener('click', async () => {
+      if (checkingOut) return;
+      showCheckoutError(null);
+
+      if (!readSession()) {
+        window.location.href = '/login?returnTo=%2Fstore';
+        return;
+      }
+
+      const cartIds = readCart();
+      const items = cartIds
+        .map((id) => products.find((product) => product.id === id))
+        .filter((product): product is Product => product !== undefined);
+
+      if (items.length === 0) {
+        showCheckoutError('Tu carrito está vacío.');
+        return;
+      }
+
+      checkingOut = true;
+      if (checkoutButton) checkoutButton.disabled = true;
+      if (checkoutLabel) checkoutLabel.textContent = 'Redirigiendo al pago…';
+
+      try {
+        const result = await createCheckout(items.map((product) => product.id));
+        window.location.href = result.url;
+      } catch (error) {
+        checkingOut = false;
+        if (error instanceof ApiError && error.status === 401) {
+          clearSession();
+          window.location.href = '/login?returnTo=%2Fstore';
+          return;
+        }
+        showCheckoutError(error instanceof Error ? error.message : 'No se pudo iniciar el pago.');
+        renderCart();
+        if (checkoutLabel) checkoutLabel.textContent = 'Finalizar compra';
+      }
+    });
+
+    renderCart();
+    void loadProducts();
+  }
+
+  onPageLoad('store-page', initStorePage);
+</script>

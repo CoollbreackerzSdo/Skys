@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Mi lista — Skys"
+  description="Consulta y administra tus películas favoritas guardadas en Skys."
+>
+  <div data-list-page class="container-page pb-12 pt-6 sm:pt-8">
+    <section data-list-guest data-guest-only>
+      <div class="mx-auto max-w-lg rounded-xl border border-white/[0.08] bg-panel px-6 py-14 text-center">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+        </div>
+        <h1 class="mt-5 text-2xl font-extrabold tracking-[-0.03em] text-white">Inicia sesión para ver Mi lista</h1>
+        <p class="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
+          Guarda tus películas favoritas y vuelve a ellas cuando quieras.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a href="/login?returnTo=%2Flist" class="btn-primary">Iniciar sesión</a>
+          <a href="/login?returnTo=%2Flist#signup" data-show-signup class="btn-ghost">Crear cuenta</a>
+        </div>
+      </div>
+    </section>
+
+    <div data-list-content data-auth-only class="hidden">
+      <section>
+        <div class="mb-4 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Tus favoritas</p>
+            <h1 class="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">Mi lista <span data-list-count class="ml-1 text-sm font-semibold text-muted"></span></h1>
+          </div>
+          <a href="/search" class="text-[11px] font-bold uppercase tracking-[0.18em] text-muted transition hover:text-brand">Agregar más</a>
+        </div>
+        <div data-list-grid class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"></div>
+        <div data-list-empty class="hidden rounded-xl border border-dashed border-white/15 bg-panel px-6 py-12 text-center">
+          <h2 class="text-base font-bold text-white">Tu lista está vacía</h2>
+          <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">Explora el catálogo y pulsa “Mi lista” en cualquier película para guardarla aquí.</p>
+          <a href="/search" class="btn-primary mt-5">Descubrir películas</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { readList, readSession, removeFromList } from '../shared/lib/session';
+  import { onPageLoad } from '../shared/lib/dom';
+  import { movieCardMarkup } from '../slices/catalog/lib/card';
+  import { findCatalogById } from '../slices/catalog/lib/catalog';
+
+  function initListPage() {
+    const root = document.querySelector<HTMLElement>('[data-list-page]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const guest = root.querySelector<HTMLElement>('[data-list-guest]');
+    const content = root.querySelector<HTMLElement>('[data-list-content]');
+    const listGrid = root.querySelector<HTMLElement>('[data-list-grid]');
+    const listEmpty = root.querySelector<HTMLElement>('[data-list-empty]');
+    const listCount = root.querySelector<HTMLElement>('[data-list-count]');
+
+    if (!readSession()) {
+      guest?.classList.remove('hidden');
+      content?.classList.add('hidden');
+      return;
+    }
+
+    guest?.classList.add('hidden');
+    content?.classList.remove('hidden');
+
+    function renderList() {
+      if (!listGrid || !listEmpty) return;
+      const movies = readList()
+        .map((id) => findCatalogById(id))
+        .filter((movie) => movie !== undefined);
+
+      listGrid.replaceChildren();
+      for (const movie of movies) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative min-w-0';
+        wrapper.innerHTML = movieCardMarkup(movie, { fluid: true });
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-md border border-white/10 bg-ink/80 text-white backdrop-blur transition hover:border-brand/60 hover:bg-brand hover:text-ink';
+        remove.setAttribute('aria-label', `Quitar ${movie.title} de Mi lista`);
+        remove.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>';
+        remove.addEventListener('click', () => {
+          removeFromList(movie.id);
+          window.dispatchEvent(new CustomEvent('skys:list-change'));
+          renderList();
+        });
+
+        wrapper.append(remove);
+        listGrid.append(wrapper);
+      }
+
+      if (listCount) listCount.textContent = movies.length > 0 ? `(${movies.length})` : '';
+      listEmpty.classList.toggle('hidden', movies.length > 0);
+      listGrid.classList.toggle('hidden', movies.length === 0);
+    }
+
+    window.addEventListener('skys:list-change', renderList);
+    window.addEventListener('storage', renderList);
+    renderList();
+  }
+
+  onPageLoad('list-page', initListPage);
+</script>

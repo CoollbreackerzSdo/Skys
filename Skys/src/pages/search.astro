@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+import MovieCard from '../slices/catalog/components/MovieCard.astro';
+import { catalog } from '../slices/catalog/data/catalog';
+import { allGenres } from '../slices/catalog/lib/catalog';
+
+const genres = allGenres();
+---
+
+<BaseLayout
+  title="Buscar películas — Skys"
+  description="Explora y busca películas en el catálogo de Skys por título, director, año o género."
+>
+  <section class="container-page pb-3 pt-6 sm:pt-8">
+    <div class="relative overflow-hidden rounded-xl border border-white/[0.08] bg-panel p-6 sm:p-9">
+      <div class="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-accent/10 blur-3xl"></div>
+      <div class="relative">
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand">Catálogo Skys</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-5xl">¿Qué quieres ver hoy?</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">
+          Busca por título, director, año o género y encuentra tu próxima película en segundos. También toleramos pequeños errores de escritura.
+        </p>
+
+        <form data-search-form class="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row">
+          <label class="relative flex-1">
+            <span class="sr-only">Buscar películas</span>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input
+              data-search-input
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="Spirited Away, Miyazaki, 2001..."
+              class="field py-3.5! pl-11!"
+            />
+          </label>
+          <button type="submit" class="btn-primary shrink-0 px-7 py-3.5">Buscar</button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-genre=""
+            class="rounded-full border border-brand/60 bg-brand/15 px-3 py-1.5 text-xs font-semibold text-cream transition"
+          >
+            Todas
+          </button>
+          {genres.map((genre) => (
+            <button
+              type="button"
+              data-genre={genre}
+              class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-muted transition hover:border-white/30 hover:text-cream"
+            >
+              {genre}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-xs text-muted">
+          <label class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-[0.16em]">Ordenar por</span>
+            <select data-sort class="rounded-lg border border-line bg-ink-soft px-3 py-2 text-xs font-medium text-cream outline-none focus:border-brand">
+              <option value="relevance">Relevancia</option>
+              <option value="score">Puntuación</option>
+              <option value="recent">Más recientes</option>
+              <option value="title">Título (A-Z)</option>
+            </select>
+          </label>
+          <span data-wasm-status class="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-ink-soft px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-brand"></span>
+            Preparando búsqueda…
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page pb-10 pt-6">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-brand">Resultados</p>
+        <h2 class="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl" data-results-title>Todo el catálogo</h2>
+      </div>
+      <p class="text-xs text-muted" data-results-count>{catalog.length} películas</p>
+    </div>
+
+    <div data-search-grid class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {catalog.map((movie) => (
+        <div
+          data-result
+          data-movie-id={movie.id}
+          data-title={movie.title}
+          data-year={movie.year}
+          data-score={movie.score}
+          data-genres={movie.genres.join('|')}
+          data-search-text={`${movie.title} ${movie.originalTitle} ${movie.director} ${movie.year} ${movie.genres.join(' ')} ${movie.description}`}
+          class="min-w-0"
+        >
+          <MovieCard movie={movie} variant="landscape" fluid />
+        </div>
+      ))}
+    </div>
+
+    <div data-empty class="hidden rounded-xl border border-dashed border-white/15 bg-panel px-6 py-16 text-center">
+      <div class="mx-auto grid h-14 w-14 place-items-center rounded-xl border border-white/10 bg-ink-soft text-muted">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      </div>
+      <h3 class="mt-4 text-lg font-bold text-white">Sin resultados</h3>
+      <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">Prueba con otro título, director o género. También toleramos pequeños errores de escritura.</p>
+      <button type="button" data-clear-search class="btn-ghost mt-5">Limpiar búsqueda</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { fuzzyScore, loadSearch } from '../slices/catalog/lib/search';
+  import { onPageLoad } from '../shared/lib/dom';
+
+  type SortMode = 'relevance' | 'score' | 'recent' | 'title';
+
+  function normalizeSort(value: string | null): SortMode {
+    return value === 'score' || value === 'recent' || value === 'title' ? value : 'relevance';
+  }
+
+  function initSearchPage() {
+    const form = document.querySelector<HTMLFormElement>('[data-search-form]');
+    const grid = document.querySelector<HTMLElement>('[data-search-grid]');
+    if (!form || !grid || grid.dataset.bound === 'true') return;
+    grid.dataset.bound = 'true';
+
+    const input = form.querySelector<HTMLInputElement>('[data-search-input]');
+    const sortSelect = document.querySelector<HTMLSelectElement>('[data-sort]');
+    const genreButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-genre]')];
+    const count = document.querySelector<HTMLElement>('[data-results-count]');
+    const title = document.querySelector<HTMLElement>('[data-results-title]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const wasmStatus = document.querySelector<HTMLElement>('[data-wasm-status]');
+    const clearButton = document.querySelector<HTMLButtonElement>('[data-clear-search]');
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-result]')];
+    const total = cards.length;
+
+    const params = new URLSearchParams(window.location.search);
+    if (input) input.value = params.get('q') ?? '';
+    let genre = params.get('genre') ?? '';
+    let sort = normalizeSort(params.get('sort'));
+    let activeGenre = genre;
+    if (sortSelect) sortSelect.value = sort;
+
+    const setActiveGenre = () => {
+      genreButtons.forEach((button) => {
+        const active = (button.dataset.genre ?? '') === activeGenre;
+        button.classList.toggle('border-brand/60', active);
+        button.classList.toggle('bg-brand/15', active);
+        button.classList.toggle('text-cream', active);
+        button.classList.toggle('border-white/10', !active);
+        button.classList.toggle('bg-white/5', !active);
+        button.classList.toggle('text-muted', !active);
+      });
+    };
+
+    const syncUrl = () => {
+      const next = new URLSearchParams();
+      const query = input?.value.trim() ?? '';
+      if (query) next.set('q', query);
+      if (activeGenre) next.set('genre', activeGenre);
+      if (sort !== 'relevance') next.set('sort', sort);
+      const search = next.toString();
+      window.history.replaceState({}, '', `${window.location.pathname}${search ? `?${search}` : ''}`);
+    };
+
+    let sequence = 0;
+
+    const apply = async () => {
+      const current = ++sequence;
+      const query = input?.value.trim() ?? '';
+      const scores = new Map<string, number>();
+
+      for (const card of cards) {
+        const text = card.dataset.searchText ?? '';
+        scores.set(card.dataset.movieId ?? '', query ? await fuzzyScore(query, text) : 1);
+      }
+      if (current !== sequence) return;
+
+      const visible: HTMLElement[] = [];
+      for (const card of cards) {
+        const cardGenres = (card.dataset.genres ?? '').split('|');
+        const genreOk = !activeGenre || cardGenres.includes(activeGenre);
+        const score = scores.get(card.dataset.movieId ?? '') ?? 0;
+        const queryOk = !query || score > 0;
+        const show = genreOk && queryOk;
+        card.hidden = !show;
+        if (show) visible.push(card);
+      }
+
+      visible.sort((a, b) => {
+        if (query && sort === 'relevance') {
+          const diff = (scores.get(b.dataset.movieId ?? '') ?? 0) - (scores.get(a.dataset.movieId ?? '') ?? 0);
+          if (diff !== 0) return diff;
+        }
+        if (sort === 'score') return Number(b.dataset.score ?? 0) - Number(a.dataset.score ?? 0);
+        if (sort === 'recent') return Number(b.dataset.year ?? 0) - Number(a.dataset.year ?? 0);
+        if (sort === 'title') return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '', 'es');
+        return Number(b.dataset.score ?? 0) - Number(a.dataset.score ?? 0);
+      });
+
+      for (const card of cards) card.remove();
+      for (const card of visible) grid.append(card);
+
+      if (count) count.textContent = `${visible.length} de ${total} películas`;
+      if (title) {
+        title.textContent = query
+          ? `Resultados para “${query}”`
+          : activeGenre
+            ? `Películas de ${activeGenre}`
+            : 'Todo el catálogo';
+      }
+      empty?.classList.toggle('hidden', visible.length > 0);
+      grid.classList.toggle('hidden', visible.length === 0);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      syncUrl();
+      void apply();
+    });
+
+    input?.addEventListener('input', () => {
+      syncUrl();
+      void apply();
+    });
+
+    sortSelect?.addEventListener('change', () => {
+      sort = normalizeSort(sortSelect.value);
+      syncUrl();
+      void apply();
+    });
+
+    genreButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeGenre = button.dataset.genre ?? '';
+        setActiveGenre();
+        syncUrl();
+        void apply();
+      });
+    });
+
+    clearButton?.addEventListener('click', () => {
+      if (input) input.value = '';
+      activeGenre = '';
+      sort = 'relevance';
+      if (sortSelect) sortSelect.value = sort;
+      setActiveGenre();
+      syncUrl();
+      void apply();
+      input?.focus();
+    });
+
+    setActiveGenre();
+    void apply();
+
+    void loadSearch().then((instance) => {
+      if (!wasmStatus || !instance) return;
+      wasmStatus.textContent = '';
+      wasmStatus.classList.remove('text-muted');
+      wasmStatus.classList.add('text-emerald-300');
+      wasmStatus.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Búsqueda inteligente activa';
+    });
+  }
+
+  onPageLoad('search-page', initSearchPage);
+</script>

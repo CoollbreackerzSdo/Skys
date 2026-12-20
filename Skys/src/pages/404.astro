@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../app/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada — Skys" description="La página que buscas no existe en Skys.">
+  <section class="container-page flex min-h-[72vh] flex-col items-center justify-center py-12 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.28em] text-brand-soft">Error 404</p>
+    <h1 class="mt-3 text-6xl font-black tracking-[-0.06em] text-cream sm:text-8xl">Perdido entre las nubes</h1>
+    <p class="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base">
+      La página que buscas no existe o cambió de lugar. Vuelve al inicio o explora el catálogo para seguir descubriendo historias.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary">Volver al inicio</a>
+      <a href="/search" class="btn-ghost">Explorar películas</a>
+    </div>
+  </section>
+</BaseLayout>
