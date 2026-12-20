@@ -14,7 +14,8 @@ builder.AddLogs()
     .AddAuth()
     .AddRedisDistributedCache("forest-cache");
 
-builder.AddPayments();
+builder.AddPayments()
+    .AddSeed();
 
 builder.Services.AddMiddlewares()
     .AddEndpoints()
@@ -28,6 +29,7 @@ await app.MigrateAsync();
 await app.LoadBucketAsync();
 if (app.Environment.IsDevelopment())
 {
+    await app.SeedDevelopmentAsync();
     app.MapOpenApi();
     app.MapScalarApiReference("/", op => op.WithTheme(ScalarTheme.BluePlanet));
 }

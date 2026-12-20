@@ -25,6 +25,7 @@ using Forest.Minimal.Payment.Services;
 using Forest.Minimal.Payment.Services.Provider;
 using Forest.Minimal.Payment.Services.Stripe;
 using Forest.Minimal.Payment.Services.Validator;
+using Forest.Minimal.Seed;
 using Forest.Minimal.Storage.Handlers;
 using Forest.Minimal.Storage.Services;
 using Forest.Minimal.Storage.Services.Validation;
@@ -168,6 +169,11 @@ public static partial class Extensions
             builder.Services.AddSingleton<IProvider, StripeProvider>();
             return builder;
         }
+        public IHostApplicationBuilder AddSeed()
+        {
+            builder.Services.AddScoped<DevelopmentSeeder>();
+            return builder;
+        }
     }
     extension(IServiceCollection services)
     {
@@ -220,6 +226,11 @@ public static partial class Extensions
     {
         public async Task LoadBucketAsync(CancellationToken token = default) => await app.Services.CreateScope().ServiceProvider.GetRequiredService<IRustfsObjectStorageClient>().EnsureBucketAsync(StorageHelper.BucketName, token);
         public async Task MigrateAsync(CancellationToken token = default) => await app.Services.CreateScope().ServiceProvider.GetRequiredService<ForestContext>().Database.MigrateAsync(token);
+        public async Task SeedDevelopmentAsync(CancellationToken token = default)
+        {
+            await using var scope = app.Services.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<DevelopmentSeeder>().SeedAsync(token);
+        }
         public IEndpointRouteBuilder MapEndpoints()
         {
             foreach (var item in app.Services.GetRequiredService<IEnumerable<IEndpoint>>()) item.Map(app);
