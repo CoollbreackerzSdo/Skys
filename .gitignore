@@ -5,8 +5,14 @@
 
 # dotenv files
 .env
+.env.*
 env
 actions-runner
+
+# Local configuration that may contain development secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.Production.json
 # User-specific files
 *.rsuser
 *.suo
